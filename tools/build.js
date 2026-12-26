@@ -8,6 +8,8 @@ const parts = {
   CSS:read('workbook/style.css'),
   MODELS:read('lib/models.js'),
   EXAMPLES:JSON.stringify(JSON.parse(read('examples/cases.json'))),
+  PRACTICE:JSON.stringify(JSON.parse(read('examples/practice.json'))).replaceAll('<', '\\u003c'),
+  VERSION:JSON.parse(read('package.json')).version,
   CLIENT:read('workbook/client.js')
 };
 const html = read('workbook/template.html').replace(/\{\{(\w+)\}\}/g, (_, key) => {

@@ -192,11 +192,103 @@ for (const [id,screen] of Object.entries(screens)) {
   const button = document.createElement('button');
   button.dataset.model = id;
   button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+screen.icon+'"/></svg>'+screen.name;
-  button.addEventListener('click',()=>display(id));
+  button.addEventListener('click',()=>navigate(id));
   el('tabs').append(button);
 }
 el('inputs').addEventListener('input',calculate);
 el('inputs').addEventListener('submit',event=>event.preventDefault());
 el('reset').addEventListener('click',()=>{drafts[active]={...defaults[active]}; display(active);});
 el('export').addEventListener('click',exportCsv);
-display('exchanger');
+const solved = new Set();
+let currentProblem;
+const resultText = el('verdict');
+
+function drawProgress() {
+  el('progress').textContent = solved.size + ' of ' + problems.length + ' solved this session';
+  for (const [index,button] of Array.from(el('problem-list').children).entries()) {
+    const item = problems[index], done = solved.has(item.id);
+    button.classList.toggle('solved',done);
+    button.classList.toggle('active',item === currentProblem);
+    button.setAttribute('aria-current',item === currentProblem ? 'true' : 'false');
+    button.firstChild.textContent = done ? '✓' : String(index+1);
+    button.setAttribute('aria-label',item.title+(done ? ', solved' : ''));
+  }
+}
+
+function showProblem(problem) {
+  currentProblem = problem;
+  el('practice').hidden = false;
+  el('calculator').hidden = true;
+  el('export').hidden = true;
+  for (const button of el('tabs').children) button.setAttribute('aria-pressed','false');
+  el('category').textContent = screens[problem.model].name + ' · Problem ' + (problems.indexOf(problem)+1);
+  el('problem-title').textContent = problem.title;
+  el('prompt').textContent = problem.question;
+  el('units').textContent = problem.unit;
+  el('answer').value = '';
+  resultText.textContent = '';
+  el('solution').open = false;
+  el('hint').open = false;
+  el('hint-text').textContent = problem.hint;
+  el('steps').replaceChildren(...problem.steps.map(text => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  }));
+  el('next-problem').textContent = problem === problems.at(-1) ? 'First problem' : 'Next problem';
+  drawProgress();
+}
+function route() {
+  const hash = location.hash.slice(1);
+  const item = problems.find(p => hash === 'practice/' + p.id);
+  if (item) showProblem(item);
+  else {
+    el('practice').hidden = true;
+    el('calculator').hidden = false;
+    el('export').hidden = false;
+    display(Object.hasOwn(screens,hash) ? hash : 'exchanger');
+  }
+  window.scrollTo(0,0);
+}
+function navigate(hash) {
+  if (location.hash === '#' + hash) route();
+  else location.hash = hash;
+}
+for (const problem of problems) {
+  const button = document.createElement('button');
+  button.append(document.createElement('span'),document.createTextNode(problem.title));
+  button.addEventListener('click',()=>navigate('practice/'+problem.id));
+  el('problem-list').append(button);
+}
+el('start-practice').addEventListener('click',()=>{
+  const relevant = problems.filter(p=>p.model===active);
+  navigate('practice/'+(relevant.find(p=>!solved.has(p.id)) ?? relevant[0]).id);
+});
+el('exit-practice').addEventListener('click',()=>navigate(active || currentProblem.model));
+el('load-problem').addEventListener('click',()=>{
+  drafts[currentProblem.model] = {...currentProblem.input};
+  navigate(currentProblem.model);
+});
+el('answer-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const p = currentProblem;
+  const value = el('answer').valueAsNumber;
+  if (!Number.isFinite(value)) return;
+  const correct = Math.abs(value - p.answer) <= 0.01 + Number.EPSILON * Math.max(1,p.answer);
+  resultText.classList.toggle('correct',correct);
+  if (correct) {
+    solved.add(p.id);
+    drawProgress();
+    resultText.textContent = 'Correct. The worked answer is ' + p.answer + ' ' + p.unit + '.';
+    el('solution').open = true;
+  } else {
+    resultText.textContent = 'Try again. Check the units or open the hint.';
+  }
+});
+el('answer').addEventListener('input',()=>{ resultText.textContent = ''; });
+el('next-problem').addEventListener('click',()=>{
+  const next = problems[(problems.indexOf(currentProblem)+1) % problems.length];
+  navigate('practice/'+next.id);
+});
+window.addEventListener('hashchange',route);
+route();

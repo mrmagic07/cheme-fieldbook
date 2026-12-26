@@ -12,14 +12,49 @@
 <header>
   <div class="wrap bar">
     <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#b9f574"/><g fill="none" stroke="#103632" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 12h22L9 28h22M9 20h22"/><circle cx="9" cy="20" r="2" fill="#b9f574"/><circle cx="31" cy="20" r="2" fill="#b9f574"/></g></svg>ChemE <span>Fieldbook</span></div>
-    <div class="toplinks"><span class="offline">Offline workbook</span>
+    <div class="toplinks"><a class="source" href="https://github.com/mrmagic07/cheme-fieldbook" target="_blank" rel="noopener noreferrer">GitHub</a>
     <button id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button></div>
   </div>
 </header>
 <div class="tabs"><nav class="wrap" aria-label="Calculators" id="tabs"></nav></div>
 <main class="wrap">
+  <section id="practice" hidden aria-labelledby="problem-title">
+    <div class="practice-toolbar">
+      <button class="outline" id="exit-practice">Back to calculator</button>
+      <span id="progress" role="status"></span>
+    </div>
+    <div class="practice-grid">
+      <article class="panel question">
+        <div id="category"></div>
+        <h1 id="problem-title" tabindex="-1"></h1>
+        <p id="prompt"></p>
+        <form id="answer-form">
+          <label for="answer">Your answer</label>
+          <div class="answer-row">
+            <span class="field"><input id="answer" type="number" step="any" required aria-describedby="precision"><span id="units"></span></span>
+            <button class="primary" type="submit">Check answer</button>
+          </div>
+          <p id="precision">Enter the number only. Answers within 0.01 of the worked result are accepted.</p>
+        </form>
+        <div role="status" id="verdict"></div>
+        <div class="support">
+          <details id="hint"><summary>Hint</summary><p id="hint-text"></p></details>
+          <details id="solution"><summary>Worked solution</summary><ol id="steps"></ol></details>
+        </div>
+        <div class="practice-actions">
+          <button class="outline" id="load-problem">Load in calculator</button>
+          <button class="primary" id="next-problem">Next problem</button>
+        </div>
+        <p class="fine">Loading this problem replaces the inputs for its calculator.</p>
+      </article>
+      <aside class="panel problems"><h2>Practice set</h2><div id="problem-list"></div></aside>
+    </div>
+  </section>
+  <div id="calculator">
   <div class="heading"><div><h1 id="title"></h1><p id="intro"></p></div>
-  <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>Reset example</button></div>
+  <div class="tools">
+  <button class="primary" id="start-practice">Practice problems</button>
+  <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>Reset example</button></div></div>
   <noscript>Open this file with JavaScript enabled to use the calculators.</noscript>
   <div class="workspace">
     <section class="panel inputs"><h2>Inputs</h2>
@@ -33,10 +68,18 @@
     </section>
   </div>
   <details id="details" class="panel"><summary>Equations &amp; assumptions</summary><div id="method"></div></details>
-  <footer>Educational estimates only. Verify properties and assumptions before using a result.<span>v0.1.0</span></footer>
+  </div>
+  <div class="feedback">
+    <div><strong>Checked a result independently?</strong><p>Share your experience or flag a discrepancy. GitHub issues are public. Your inputs stay in this browser.</p></div>
+    <div class="tools">
+      <a href="https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md" target="_blank" rel="noopener noreferrer">Give feedback</a>
+      <a href="https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=calculation.md" target="_blank" rel="noopener noreferrer">Report an error</a>
+    </div>
+  </div>
+  <footer>Educational estimates only. Verify properties and assumptions before using a result.<span>v{{VERSION}}</span></footer>
 </main>
 <script>{{MODELS}}</script>
-<script>const examples = {{EXAMPLES}};</script>
+<script>const examples = {{EXAMPLES}}; const problems = {{PRACTICE}};</script>
 <script>{{CLIENT}}</script>
 </body>
 </html>

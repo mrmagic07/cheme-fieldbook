@@ -1,10 +1,18 @@
 # ChemE Fieldbook
 
-**Four chemical engineering calculators in one offline workbook.** Change a process input, inspect a chart, check the equations and export the run as CSV. The same numerical functions also work in Node.js for reproducible studies.
+[**Download the ZIP**](https://github.com/mrmagic07/cheme-fieldbook/archive/refs/heads/main.zip) · [Classroom activity](docs/classroom.md) · [Changes in v0.2.0](docs/v0.2.0.md) · [Give feedback](https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md)
 
-## Try a calculation
+Four chemical engineering calculators and eight numerical problems for students and instructors. Check your answer against a worked solution, change the inputs and export a CSV. Use the same equations in a Node.js script for a reproducible study.
 
-Download [ChemE-Fieldbook.html](ChemE-Fieldbook.html) using GitHub’s **Download raw file** option and open the saved file in a modern browser with JavaScript enabled. If you downloaded the whole project, extract the archive first and open the HTML file. No server, sign-in or package installation is needed.
+## Try it in two minutes
+
+1. Extract the ZIP and open **ChemE-Fieldbook.html** in a modern browser with JavaScript enabled. The workbook runs offline. You can also use **Download raw file** on [the HTML file](ChemE-Fieldbook.html).
+2. Choose **Thermal storage**, then **Practice problems**. Can a store delivering heat for 72 hours recharge in 72 hours at the same power if discharge efficiency is 90%?
+3. Enter your answer in hours. Try the hint or expand the solution. **Load in calculator** lets you change the efficiency and find out how the inventory responds.
+
+Each topic has two original problems. The workbook keeps solved questions in memory until you reload. There is no account requirement, tracking code or automatic submission of answers. The optional GitHub feedback links open public forms.
+
+## Explore a limiting case
 
 On **Heat exchanger**, change the cold mass flow from 4 to 3 kg/s. Both end temperature differences are now 60 K. The log-mean formula appears to divide zero by zero, but its limit gives 60 K. The required area changes from 17.85 to 20.00 m². Try 1.5 kg/s to see why a zero terminal approach is a problem.
 
@@ -41,4 +49,7 @@ console.log(result.distillateKmolH.toFixed(2)); // 38.89
 
 ## Contribute
 
-[Report a calculation discrepancy](.github/ISSUE_TEMPLATE/calculation.md) with a reproducible case and an independent expected result. See [CONTRIBUTING.md](CONTRIBUTING.md) for test and build commands. The [MIT license](LICENSE) applies to the code and bundled workbook.
+[Report a calculation discrepancy](https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=calculation.md) with a reproducible case and an independent expected result. See [CONTRIBUTING.md](CONTRIBUTING.md) for test and build commands. The [MIT license](LICENSE) applies to the code and bundled workbook.
+
+
+If you have a new problem, start with [the exercise guide](CONTRIBUTING.md#add-a-practice-problem). A short independent calculation and a reference for any unfamiliar property are especially useful.

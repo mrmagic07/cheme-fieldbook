@@ -1,0 +1,66 @@
+[
+  {
+    "id": "equal-approaches", "model": "exchanger", "title": "Equal terminal differences",
+    "question": "A hot stream cools from 150 to 90 °C in a counterflow exchanger. The cold stream enters at 30 °C. Both streams flow at 3 kg/s and have a specific heat of 4 kJ/(kg·K). With U = 600 W/(m²·K), what area is needed?",
+    "input": {"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":3,"coldCp":4,"uWm2K":600},
+    "key": "areaM2", "answer":20, "unit":"m²",
+    "hint":"Equal terminal differences have a log mean equal to either difference.",
+    "steps":["The duty is 3 × 4 × (150 − 90) = 720 kW.","The cold outlet reaches 30 + 720 / (3 × 4) = 90 °C. Both end differences are 60 K.","Use the equal-difference limit. Area = 720,000 / (600 × 60) = 20 m²."]
+  },
+  {
+    "id": "cold-outlet", "model": "exchanger", "title": "When the cold outlet is hotter",
+    "question": "A hot stream at 3 kg/s cools from 150 to 90 °C. A cold stream at 2 kg/s enters the opposite end at 30 °C. Both specific heats are 4 kJ/(kg·K). For ideal counterflow, find the cold outlet temperature.",
+    "input": {"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":2,"coldCp":4,"uWm2K":600},
+    "key":"coldOutC","answer":120,"unit":"°C",
+    "hint":"Apply the heat balance first. Compare streams at the same end of the exchanger.",
+    "steps":["The hot stream gives up 3 × 4 × 60 = 720 kW.","The cold stream warms by 720 / (2 × 4) = 90 K. Its outlet is 120 °C.","Both end differences are positive at 30 K and 60 K. The two outlets lie at opposite ends."]
+  },
+  {
+    "id": "charge-time", "model":"storage", "title":"Charging a 72-hour store",
+    "question":"A thermal store supplies 720 kW for 72 hours at 90% discharge efficiency. An ideal charger adds heat at 720 kW with no standby losses. How many hours does a full charge take?",
+    "input":{"loadKW":720,"hours":72,"efficiencyPct":90,"cp":1.5,"densityKgM3":1800,"hotC":425,"coldC":275},
+    "key":"chargeHours","answer":80,"unit":"h",
+    "hint":"The stored heat must exceed the energy delivered. Divide useful energy by the discharge efficiency.",
+    "steps":["The load needs 720 × 72 = 51,840 kWh of useful heat.","The store must contain 51,840 / 0.90 = 57,600 kWh.","At 720 kW, charging takes 57,600 / 720 = 80 h. The calculator shows the stored heat as 57.6 MWh."]
+  },
+  {
+    "id":"inventory", "model":"storage", "title":"How much storage medium?",
+    "question":"A store must deliver 500 kW for 6 hours at 80% discharge efficiency. The medium cycles between 300 and 450 °C with a constant specific heat of 1.5 kJ/(kg·K). Find the active mass in tonnes.",
+    "input":{"loadKW":500,"hours":6,"efficiencyPct":80,"cp":1.5,"densityKgM3":1800,"hotC":450,"coldC":300},
+    "key":"massT","answer":60,"unit":"t",
+    "hint":"Convert kWh to kJ, then divide by the energy stored per kilogram.",
+    "steps":["The initial energy is 500 × 6 / 0.8 = 3,750 kWh = 13,500,000 kJ.","Each kilogram stores 1.5 × 150 = 225 kJ.","Divide to obtain 60,000 kg, or 60 t. This excludes any unusable heel in each tank."]
+  },
+  {
+    "id":"viscous-flow","model":"pipe","title":"Pressure drop in a viscous liquid",
+    "question":"A liquid of density 1,000 kg/m³ and viscosity 20 mPa·s flows at 0.4 m/s through a 100 m long round pipe of inside diameter 50 mm. Find the frictional pressure drop for fully developed flow.",
+    "input":{"flowM3H":2.827433388230814,"diameterMm":50,"lengthM":100,"densityKgM3":1000,"viscosityMPas":20,"roughnessMm":0},
+    "key":"lossKPa","answer":10.24,"unit":"kPa",
+    "hint":"Convert viscosity to Pa·s and diameter to metres before finding Re.",
+    "steps":["Re = 1,000 × 0.4 × 0.05 / 0.020 = 1,000. The flow is laminar.","Use ΔP = 32 μ L v / D² = 32 × 0.020 × 100 × 0.4 / 0.05².","The drop is 10,240 Pa = 10.24 kPa. The calculator uses the equivalent flow of 2.82743 m³/h."]
+  },
+  {
+    "id":"hydraulic-power","model":"pipe","title":"Power lost to pipe friction",
+    "question":"A flow of 18 m³/h experiences a pressure drop of 36.84 kPa. How much hydraulic power is dissipated in the pipe? Ignore motor and pump losses.",
+    "input":{"flowM3H":18,"diameterMm":65,"lengthM":100,"densityKgM3":998,"viscosityMPas":1,"roughnessMm":0.045},
+    "key":"hydraulicW","answer":184.2,"unit":"W",
+    "hint":"Power in watts is pressure in pascals multiplied by volume flow in m³/s.",
+    "steps":["The flow rate is 18 / 3,600 = 0.005 m³/s.","The pressure drop is 36.84 × 1,000 = 36,840 Pa.","Hydraulic power is 36,840 × 0.005 = 184.2 W. The calculator reproduces the rounded drop from a sample pipe."]
+  },
+  {
+    "id":"overhead","model":"distillation","title":"Splitting a binary feed",
+    "question":"A column takes 120 kmol/h of feed containing 35 mol% light component. Distillate and bottoms contain 95 mol% and 5 mol% light component, respectively. What is the distillate flow?",
+    "input":{"feedKmolH":120,"zF":0.35,"xD":0.95,"xB":0.05},
+    "key":"distillateKmolH","answer":40,"unit":"kmol/h",
+    "hint":"Eliminate the bottoms flow using B = F − D.",
+    "steps":["The light component entering is 120 × 0.35 = 42 kmol/h.","The light balance gives 42 = 0.95 D + 0.05 (120 − D).","Solving gives D = 40 kmol/h. The product streams contain 38 + 4 = 42 kmol/h of light component."]
+  },
+  {
+    "id":"recovery","model":"distillation","title":"Purity and recovery",
+    "question":"A 100 kmol/h feed contains 45 mol% light component. The overhead product is 85 mol% light and the bottoms are 5 mol% light. What percentage of the incoming light component leaves overhead?",
+    "input":{"feedKmolH":100,"zF":0.45,"xD":0.85,"xB":0.05},
+    "key":"recoveryPct","answer":94.44,"unit":"%",
+    "hint":"First calculate the overhead flow, then divide the light flow overhead by the light flow in the feed.",
+    "steps":["D = 100 (0.45 − 0.05) / (0.85 − 0.05) = 50 kmol/h.","The overhead contains 50 × 0.85 = 42.5 kmol/h of light component.","Recovery = 100 × 42.5 / 45 ≈ 94.44%. The 85% value describes product purity."]
+  }
+]

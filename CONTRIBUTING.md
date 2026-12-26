@@ -29,3 +29,18 @@ node tools/build.js
 ## Pull requests
 
 Describe the specific problem, affected units and validation performed. Link an issue if one exists. Please separate changes to the physical model from unrelated layout changes.
+
+## Add a practice problem
+
+Each item in [examples/practice.json](examples/practice.json) defines one problem. Choose a unique lowercase ID with hyphens. Include the question, units, all solver inputs, a hint and a worked solution in your own words. Enter the independently calculated answer to two decimal places or better. State the assumptions behind any input that changes the result.
+
+Use the model output name for `key`. A derived answer needs a separate check in [test/practice.test.js](test/practice.test.js). Run the tests and rebuild the workbook. In the browser, check one wrong answer, the worked solution and the calculator values after loading the problem. Use only examples you can share openly.
+
+## Triage a calculation report
+
+1. Reproduce it with public or synthetic data and record the affected version, units and modelling assumptions.
+2. Compare it with an independent calculation. Check unit conversion, physical limits and expected rounding.
+3. For a confirmed defect, add a test that fails before the change and passes afterwards. Preserve a nearby valid case.
+4. Rebuild the workbook, check the browser and run the automated checks. Link the fix, the test and the affected version in the original report when responding.
+
+For a change in teaching material, explain which step caused confusion and show the corrected example. Credit contributors only with their permission.

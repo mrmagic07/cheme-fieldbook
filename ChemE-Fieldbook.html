@@ -125,20 +125,115 @@ footer{font-size:.83rem;color:var(--muted);padding:1.15rem .1rem 2rem}
   .brand{font-size:1rem}
   label{font-size:.83rem}
 }
-@media print{header,nav,#reset,footer{display:none}.workspace{display:block}.panel,#live{break-inside:avoid}#live{background:white;margin-top:1rem}#live *{color:#101010!important}.wrap{width:100%}}</style>
+@media print{header,nav,#reset,footer{display:none}.workspace{display:block}.panel,#live{break-inside:avoid}#live{background:white;margin-top:1rem}#live *{color:#101010!important}.wrap{width:100%}}
+/* Practice and feedback */
+a{color:var(--teal);font-weight:620;text-underline-offset:.22em}
+a:focus-visible{outline:3px solid #368ee0;outline-offset:4px}
+a.source{color:#e6f1ef;font-size:.92rem}
+.tools,.answer-row,.practice-actions,.practice-toolbar,.feedback{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}
+.tools{flex-shrink:0}
+.primary{background:var(--teal);color:white;min-height:43px}
+.primary:hover{background:var(--dark)}
+.outline{border:1px solid #bcd1ce;background:white;color:var(--teal);min-height:43px}
+.outline:hover{background:#ecf6f4}
+.practice-toolbar,.feedback,.practice-actions{justify-content:space-between}
+.practice-toolbar{margin:1.5rem 0 1rem}
+.practice-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);align-items:start;gap:1.3rem}
+.question{padding:clamp(1.2rem,3vw,2.4rem)}
+.problems{padding:1.35rem}
+.problems h2{margin:0 0 .75rem}
+#problem-list{display:grid;gap:.32rem}
+#problem-list button{display:flex;justify-content:flex-start;gap:.7rem;text-align:left;padding:.6rem .65rem;font-size:.92rem;font-weight:540}
+#problem-list button.active{background:#e3f3ed;color:#00564c;font-weight:650;box-shadow:inset 3px 0 var(--teal)}
+#problem-list button:hover{background:var(--soft)}
+#problem-list span{display:inline-grid;place-items:center;width:1.65rem;height:1.65rem;border:1px solid #bed3d0;border-radius:50%;flex-shrink:0;font-size:.81rem}
+#problem-list button.solved span{background:var(--teal);color:white;border-color:var(--teal)}
+#category,#progress{color:var(--teal);font-size:.92rem;font-weight:650}
+#problem-title{font-size:clamp(1.55rem,3vw,2rem);margin:.4rem 0 1rem;outline:none}
+#prompt{line-height:1.65;font-size:1.08rem}
+#answer-form{margin-top:1.5rem}
+#answer-form label{font-weight:650;font-size:.96rem}
+.answer-row{margin:.45rem 0}
+.answer-row .field{flex:1;min-width:8rem;max-width:18rem}
+#precision,.fine,.feedback p{color:var(--muted);font-size:.86rem}
+#verdict:not(:empty){padding:.8rem 1rem;background:#fff1d9;color:#783f08;margin-top:1rem;border-radius:8px}
+#verdict.correct:not(:empty){background:#e1f5eb;color:#005346}
+.support{margin:1.35rem 0}
+.support details{margin:0;border-top:1px solid var(--line)}
+.support summary{padding:.85rem 0;font-size:.97rem}
+.support p,.support li{margin:0 0 .7rem}
+.support ol{padding-left:1.5rem;margin:0 0 1.3rem}
+.support li::marker{color:var(--teal);font-weight:700}
+.practice-actions{border-top:1px solid var(--line);padding-top:1.2rem}
+.fine{margin-top:.62rem}
+.feedback{margin-top:1.25rem;padding:1.2rem 1.5rem;border-radius:14px;background:#e5efee}
+.feedback .tools{gap:1.25rem;font-size:.92rem}
+.feedback>div:first-child{flex:1;min-width:min(100%,300px)}
+@media(max-width:955px){
+  .heading{align-items:flex-start;flex-direction:column}
+  .practice-grid{grid-template-columns:1fr}
+  #problem-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heading .tools{flex-shrink:1}
+  #reset{margin-top:0}
+}
+@media(max-width:760px){
+  a.source{display:none}
+  .heading .tools{margin-top:.9rem}
+  .heading .tools button,.practice-actions button{font-size:.84rem;padding:.58rem .64rem;min-height:42px}
+  #problem-list{grid-template-columns:1fr}
+  .practice-toolbar{margin:1rem 0}
+  .feedback{padding:1rem}
+  #prompt{font-size:1rem}
+}
+@media print{.tools,.feedback,.practice-toolbar,.practice-actions,.problems,.fine,#answer-form button{display:none}.practice-grid{display:block}}</style>
 </head>
 <body>
 <header>
   <div class="wrap bar">
     <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#b9f574"/><g fill="none" stroke="#103632" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 12h22L9 28h22M9 20h22"/><circle cx="9" cy="20" r="2" fill="#b9f574"/><circle cx="31" cy="20" r="2" fill="#b9f574"/></g></svg>ChemE <span>Fieldbook</span></div>
-    <div class="toplinks"><span class="offline">Offline workbook</span>
+    <div class="toplinks"><a class="source" href="https://github.com/mrmagic07/cheme-fieldbook" target="_blank" rel="noopener noreferrer">GitHub</a>
     <button id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button></div>
   </div>
 </header>
 <div class="tabs"><nav class="wrap" aria-label="Calculators" id="tabs"></nav></div>
 <main class="wrap">
+  <section id="practice" hidden aria-labelledby="problem-title">
+    <div class="practice-toolbar">
+      <button class="outline" id="exit-practice">Back to calculator</button>
+      <span id="progress" role="status"></span>
+    </div>
+    <div class="practice-grid">
+      <article class="panel question">
+        <div id="category"></div>
+        <h1 id="problem-title" tabindex="-1"></h1>
+        <p id="prompt"></p>
+        <form id="answer-form">
+          <label for="answer">Your answer</label>
+          <div class="answer-row">
+            <span class="field"><input id="answer" type="number" step="any" required aria-describedby="precision"><span id="units"></span></span>
+            <button class="primary" type="submit">Check answer</button>
+          </div>
+          <p id="precision">Enter the number only. Answers within 0.01 of the worked result are accepted.</p>
+        </form>
+        <div role="status" id="verdict"></div>
+        <div class="support">
+          <details id="hint"><summary>Hint</summary><p id="hint-text"></p></details>
+          <details id="solution"><summary>Worked solution</summary><ol id="steps"></ol></details>
+        </div>
+        <div class="practice-actions">
+          <button class="outline" id="load-problem">Load in calculator</button>
+          <button class="primary" id="next-problem">Next problem</button>
+        </div>
+        <p class="fine">Loading this problem replaces the inputs for its calculator.</p>
+      </article>
+      <aside class="panel problems"><h2>Practice set</h2><div id="problem-list"></div></aside>
+    </div>
+  </section>
+  <div id="calculator">
   <div class="heading"><div><h1 id="title"></h1><p id="intro"></p></div>
-  <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>Reset example</button></div>
+  <div class="tools">
+  <button class="primary" id="start-practice">Practice problems</button>
+  <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>Reset example</button></div></div>
   <noscript>Open this file with JavaScript enabled to use the calculators.</noscript>
   <div class="workspace">
     <section class="panel inputs"><h2>Inputs</h2>
@@ -152,7 +247,15 @@ footer{font-size:.83rem;color:var(--muted);padding:1.15rem .1rem 2rem}
     </section>
   </div>
   <details id="details" class="panel"><summary>Equations &amp; assumptions</summary><div id="method"></div></details>
-  <footer>Educational estimates only. Verify properties and assumptions before using a result.<span>v0.1.0</span></footer>
+  </div>
+  <div class="feedback">
+    <div><strong>Checked a result independently?</strong><p>Share your experience or flag a discrepancy. GitHub issues are public. Your inputs stay in this browser.</p></div>
+    <div class="tools">
+      <a href="https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md" target="_blank" rel="noopener noreferrer">Give feedback</a>
+      <a href="https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=calculation.md" target="_blank" rel="noopener noreferrer">Report an error</a>
+    </div>
+  </div>
+  <footer>Educational estimates only. Verify properties and assumptions before using a result.<span>v0.2.0</span></footer>
 </main>
 <script>// One numerical core for the offline workbook, Node.js API and command line.
 (function (root, factory) {
@@ -288,7 +391,7 @@ footer{font-size:.83rem;color:var(--muted);padding:1.15rem .1rem 2rem}
   }
   return Object.freeze({exchanger, storage, pipe, distillation});
 });</script>
-<script>const examples = [{"model":"exchanger","input":{"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":4,"coldCp":4,"uWm2K":600}},{"model":"storage","input":{"loadKW":720,"hours":72,"efficiencyPct":90,"cp":1.5,"densityKgM3":1800,"hotC":425,"coldC":275}},{"model":"pipe","input":{"flowM3H":18,"diameterMm":65,"lengthM":100,"densityKgM3":998,"viscosityMPas":1,"roughnessMm":0.045}},{"model":"distillation","input":{"feedKmolH":100,"zF":0.4,"xD":0.95,"xB":0.05}}];</script>
+<script>const examples = [{"model":"exchanger","input":{"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":4,"coldCp":4,"uWm2K":600}},{"model":"storage","input":{"loadKW":720,"hours":72,"efficiencyPct":90,"cp":1.5,"densityKgM3":1800,"hotC":425,"coldC":275}},{"model":"pipe","input":{"flowM3H":18,"diameterMm":65,"lengthM":100,"densityKgM3":998,"viscosityMPas":1,"roughnessMm":0.045}},{"model":"distillation","input":{"feedKmolH":100,"zF":0.4,"xD":0.95,"xB":0.05}}]; const problems = [{"id":"equal-approaches","model":"exchanger","title":"Equal terminal differences","question":"A hot stream cools from 150 to 90 °C in a counterflow exchanger. The cold stream enters at 30 °C. Both streams flow at 3 kg/s and have a specific heat of 4 kJ/(kg·K). With U = 600 W/(m²·K), what area is needed?","input":{"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":3,"coldCp":4,"uWm2K":600},"key":"areaM2","answer":20,"unit":"m²","hint":"Equal terminal differences have a log mean equal to either difference.","steps":["The duty is 3 × 4 × (150 − 90) = 720 kW.","The cold outlet reaches 30 + 720 / (3 × 4) = 90 °C. Both end differences are 60 K.","Use the equal-difference limit. Area = 720,000 / (600 × 60) = 20 m²."]},{"id":"cold-outlet","model":"exchanger","title":"When the cold outlet is hotter","question":"A hot stream at 3 kg/s cools from 150 to 90 °C. A cold stream at 2 kg/s enters the opposite end at 30 °C. Both specific heats are 4 kJ/(kg·K). For ideal counterflow, find the cold outlet temperature.","input":{"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":2,"coldCp":4,"uWm2K":600},"key":"coldOutC","answer":120,"unit":"°C","hint":"Apply the heat balance first. Compare streams at the same end of the exchanger.","steps":["The hot stream gives up 3 × 4 × 60 = 720 kW.","The cold stream warms by 720 / (2 × 4) = 90 K. Its outlet is 120 °C.","Both end differences are positive at 30 K and 60 K. The two outlets lie at opposite ends."]},{"id":"charge-time","model":"storage","title":"Charging a 72-hour store","question":"A thermal store supplies 720 kW for 72 hours at 90% discharge efficiency. An ideal charger adds heat at 720 kW with no standby losses. How many hours does a full charge take?","input":{"loadKW":720,"hours":72,"efficiencyPct":90,"cp":1.5,"densityKgM3":1800,"hotC":425,"coldC":275},"key":"chargeHours","answer":80,"unit":"h","hint":"The stored heat must exceed the energy delivered. Divide useful energy by the discharge efficiency.","steps":["The load needs 720 × 72 = 51,840 kWh of useful heat.","The store must contain 51,840 / 0.90 = 57,600 kWh.","At 720 kW, charging takes 57,600 / 720 = 80 h. The calculator shows the stored heat as 57.6 MWh."]},{"id":"inventory","model":"storage","title":"How much storage medium?","question":"A store must deliver 500 kW for 6 hours at 80% discharge efficiency. The medium cycles between 300 and 450 °C with a constant specific heat of 1.5 kJ/(kg·K). Find the active mass in tonnes.","input":{"loadKW":500,"hours":6,"efficiencyPct":80,"cp":1.5,"densityKgM3":1800,"hotC":450,"coldC":300},"key":"massT","answer":60,"unit":"t","hint":"Convert kWh to kJ, then divide by the energy stored per kilogram.","steps":["The initial energy is 500 × 6 / 0.8 = 3,750 kWh = 13,500,000 kJ.","Each kilogram stores 1.5 × 150 = 225 kJ.","Divide to obtain 60,000 kg, or 60 t. This excludes any unusable heel in each tank."]},{"id":"viscous-flow","model":"pipe","title":"Pressure drop in a viscous liquid","question":"A liquid of density 1,000 kg/m³ and viscosity 20 mPa·s flows at 0.4 m/s through a 100 m long round pipe of inside diameter 50 mm. Find the frictional pressure drop for fully developed flow.","input":{"flowM3H":2.827433388230814,"diameterMm":50,"lengthM":100,"densityKgM3":1000,"viscosityMPas":20,"roughnessMm":0},"key":"lossKPa","answer":10.24,"unit":"kPa","hint":"Convert viscosity to Pa·s and diameter to metres before finding Re.","steps":["Re = 1,000 × 0.4 × 0.05 / 0.020 = 1,000. The flow is laminar.","Use ΔP = 32 μ L v / D² = 32 × 0.020 × 100 × 0.4 / 0.05².","The drop is 10,240 Pa = 10.24 kPa. The calculator uses the equivalent flow of 2.82743 m³/h."]},{"id":"hydraulic-power","model":"pipe","title":"Power lost to pipe friction","question":"A flow of 18 m³/h experiences a pressure drop of 36.84 kPa. How much hydraulic power is dissipated in the pipe? Ignore motor and pump losses.","input":{"flowM3H":18,"diameterMm":65,"lengthM":100,"densityKgM3":998,"viscosityMPas":1,"roughnessMm":0.045},"key":"hydraulicW","answer":184.2,"unit":"W","hint":"Power in watts is pressure in pascals multiplied by volume flow in m³/s.","steps":["The flow rate is 18 / 3,600 = 0.005 m³/s.","The pressure drop is 36.84 × 1,000 = 36,840 Pa.","Hydraulic power is 36,840 × 0.005 = 184.2 W. The calculator reproduces the rounded drop from a sample pipe."]},{"id":"overhead","model":"distillation","title":"Splitting a binary feed","question":"A column takes 120 kmol/h of feed containing 35 mol% light component. Distillate and bottoms contain 95 mol% and 5 mol% light component, respectively. What is the distillate flow?","input":{"feedKmolH":120,"zF":0.35,"xD":0.95,"xB":0.05},"key":"distillateKmolH","answer":40,"unit":"kmol/h","hint":"Eliminate the bottoms flow using B = F − D.","steps":["The light component entering is 120 × 0.35 = 42 kmol/h.","The light balance gives 42 = 0.95 D + 0.05 (120 − D).","Solving gives D = 40 kmol/h. The product streams contain 38 + 4 = 42 kmol/h of light component."]},{"id":"recovery","model":"distillation","title":"Purity and recovery","question":"A 100 kmol/h feed contains 45 mol% light component. The overhead product is 85 mol% light and the bottoms are 5 mol% light. What percentage of the incoming light component leaves overhead?","input":{"feedKmolH":100,"zF":0.45,"xD":0.85,"xB":0.05},"key":"recoveryPct","answer":94.44,"unit":"%","hint":"First calculate the overhead flow, then divide the light flow overhead by the light flow in the feed.","steps":["D = 100 (0.45 − 0.05) / (0.85 − 0.05) = 50 kmol/h.","The overhead contains 50 × 0.85 = 42.5 kmol/h of light component.","Recovery = 100 × 42.5 / 45 ≈ 94.44%. The 85% value describes product purity."]}];</script>
 <script>'use strict';
 const el = id => document.getElementById(id);
 const hot = '#c94d29', cold = '#116dc0', teal = '#00776e', muted = '#506569';
@@ -483,13 +586,105 @@ for (const [id,screen] of Object.entries(screens)) {
   const button = document.createElement('button');
   button.dataset.model = id;
   button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+screen.icon+'"/></svg>'+screen.name;
-  button.addEventListener('click',()=>display(id));
+  button.addEventListener('click',()=>navigate(id));
   el('tabs').append(button);
 }
 el('inputs').addEventListener('input',calculate);
 el('inputs').addEventListener('submit',event=>event.preventDefault());
 el('reset').addEventListener('click',()=>{drafts[active]={...defaults[active]}; display(active);});
 el('export').addEventListener('click',exportCsv);
-display('exchanger');</script>
+const solved = new Set();
+let currentProblem;
+const resultText = el('verdict');
+
+function drawProgress() {
+  el('progress').textContent = solved.size + ' of ' + problems.length + ' solved this session';
+  for (const [index,button] of Array.from(el('problem-list').children).entries()) {
+    const item = problems[index], done = solved.has(item.id);
+    button.classList.toggle('solved',done);
+    button.classList.toggle('active',item === currentProblem);
+    button.setAttribute('aria-current',item === currentProblem ? 'true' : 'false');
+    button.firstChild.textContent = done ? '✓' : String(index+1);
+    button.setAttribute('aria-label',item.title+(done ? ', solved' : ''));
+  }
+}
+
+function showProblem(problem) {
+  currentProblem = problem;
+  el('practice').hidden = false;
+  el('calculator').hidden = true;
+  el('export').hidden = true;
+  for (const button of el('tabs').children) button.setAttribute('aria-pressed','false');
+  el('category').textContent = screens[problem.model].name + ' · Problem ' + (problems.indexOf(problem)+1);
+  el('problem-title').textContent = problem.title;
+  el('prompt').textContent = problem.question;
+  el('units').textContent = problem.unit;
+  el('answer').value = '';
+  resultText.textContent = '';
+  el('solution').open = false;
+  el('hint').open = false;
+  el('hint-text').textContent = problem.hint;
+  el('steps').replaceChildren(...problem.steps.map(text => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  }));
+  el('next-problem').textContent = problem === problems.at(-1) ? 'First problem' : 'Next problem';
+  drawProgress();
+}
+function route() {
+  const hash = location.hash.slice(1);
+  const item = problems.find(p => hash === 'practice/' + p.id);
+  if (item) showProblem(item);
+  else {
+    el('practice').hidden = true;
+    el('calculator').hidden = false;
+    el('export').hidden = false;
+    display(Object.hasOwn(screens,hash) ? hash : 'exchanger');
+  }
+  window.scrollTo(0,0);
+}
+function navigate(hash) {
+  if (location.hash === '#' + hash) route();
+  else location.hash = hash;
+}
+for (const problem of problems) {
+  const button = document.createElement('button');
+  button.append(document.createElement('span'),document.createTextNode(problem.title));
+  button.addEventListener('click',()=>navigate('practice/'+problem.id));
+  el('problem-list').append(button);
+}
+el('start-practice').addEventListener('click',()=>{
+  const relevant = problems.filter(p=>p.model===active);
+  navigate('practice/'+(relevant.find(p=>!solved.has(p.id)) ?? relevant[0]).id);
+});
+el('exit-practice').addEventListener('click',()=>navigate(active || currentProblem.model));
+el('load-problem').addEventListener('click',()=>{
+  drafts[currentProblem.model] = {...currentProblem.input};
+  navigate(currentProblem.model);
+});
+el('answer-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const p = currentProblem;
+  const value = el('answer').valueAsNumber;
+  if (!Number.isFinite(value)) return;
+  const correct = Math.abs(value - p.answer) <= 0.01 + Number.EPSILON * Math.max(1,p.answer);
+  resultText.classList.toggle('correct',correct);
+  if (correct) {
+    solved.add(p.id);
+    drawProgress();
+    resultText.textContent = 'Correct. The worked answer is ' + p.answer + ' ' + p.unit + '.';
+    el('solution').open = true;
+  } else {
+    resultText.textContent = 'Try again. Check the units or open the hint.';
+  }
+});
+el('answer').addEventListener('input',()=>{ resultText.textContent = ''; });
+el('next-problem').addEventListener('click',()=>{
+  const next = problems[(problems.indexOf(currentProblem)+1) % problems.length];
+  navigate('practice/'+next.id);
+});
+window.addEventListener('hashchange',route);
+route();</script>
 </body>
 </html>
