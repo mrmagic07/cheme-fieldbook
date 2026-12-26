@@ -17,7 +17,7 @@ lmtdK = (a − b) / ln(a/b)
 areaM2 = 1000 × dutyKW / (uWm2K × lmtdK)
 ```
 
-The implementation uses log1p near equality and the exact limit for a = b. The correction factor is one. No heat leak, phase change or property variation is included.
+The code rejects a hot inlet approach within eight machine epsilons of zero, scaled by the inlet temperatures and cold rise. This prevents a numerical residue from producing a finite area at a pinch. The implementation uses log1p near equality and the exact limit for a = b. The correction factor is one. No heat leak, phase change or property variation is included.
 
 Reference — [MIT Unified Engineering, Heat Exchangers](https://web.mit.edu/16.unified/www/SPRING/thermodynamics/notes/node131.html).
 
@@ -59,7 +59,7 @@ The program returns `regime` and `darcy` using the following modelling conventio
 | 4000 through 10⁸ | Turbulent | Colebrook equation solved by bisection |
 | Above 10⁸ | Outside model | Range error |
 
-With x = 1/√f, solve x + 2 log₁₀[ε/(3.7D) + 2.51x/Re] = 0. Transition depends on inlet conditions. The thresholds are model choices. The steady, fully developed flow is Newtonian and incompressible in a straight circular pipe. Fittings, elevation change and pump efficiency are excluded.
+With x = 1/√f, solve x + 2 log₁₀[ε/(3.7D) + 2.51x/Re] = 0. Transition depends on inlet conditions. The thresholds are model choices. A computed Reynolds number within eight machine epsilons times a threshold is treated as that exact threshold. No other rounding occurs before classification. The steady, fully developed flow is Newtonian and incompressible in a straight circular pipe. Fittings, elevation change and pump efficiency are excluded.
 
 Reference — [Purdue University, ME 309, Pipe Systems](https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/PipeFlows_PipeSystems_LectureNotes.pdf).
 
