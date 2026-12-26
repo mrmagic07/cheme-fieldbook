@@ -1,0 +1,23 @@
+.teaching{margin-top:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1.6rem;background:#113d3a;border-radius:15px;padding:1.35rem 1.55rem;color:white}
+.lesson-tag{font-size:.88rem;color:#b9f574;font-weight:660;margin-bottom:.3rem}
+.lesson h2{font-size:1.28rem;line-height:1.3}
+.lesson p{font-size:.93rem;margin-top:.4rem;color:#ddeee9;max-width:65ch}
+.lesson-links{display:grid;min-width:160px;gap:.6rem}
+.lesson-links a{color:white;font-size:.92rem}
+.lesson-links a:first-child{color:#b9f574}
+#copy-problem{margin-right:auto}
+#copy-fallback{padding:.6rem .85rem;margin:.7rem 0;background:white;border:1px solid var(--line);border-radius:.55rem}
+#permalink{font-size:.95rem;font-weight:450;color:var(--teal)}
+#title:focus{outline:none}
+.mobile-files{display:none}
+@media(max-width:760px){
+  .teaching{display:block;padding:1.1rem}
+  .lesson-links,.mobile-files{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.75rem 1.15rem;align-items:center}
+  .mobile-files a{font-size:.9rem}
+  .practice-toolbar{gap:.55rem}
+  .practice-toolbar button{padding:.5rem .63rem;font-size:.83rem}
+  .practice-toolbar #progress{width:100%}
+  .practice-grid{gap:1rem}
+  #copy-problem svg{display:none}
+}
+@media print{.teaching,.mobile-files,#copy-fallback{display:none}}

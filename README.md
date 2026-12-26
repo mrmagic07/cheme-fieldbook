@@ -1,16 +1,18 @@
 # ChemE Fieldbook
 
-[**Download the ZIP**](https://github.com/mrmagic07/cheme-fieldbook/archive/refs/heads/main.zip) · [Fillable PDF](docs/ChemE-Fieldbook-Storage-Challenge.pdf) · [Instructor key](docs/classroom.md) · [Changes in v0.2.0](docs/v0.2.0.md) · [Give feedback](https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md)
+[**Open the calculators**](https://cheme-fieldbook.ruddycourt32.chatgpt.site/) · [Download the ZIP](https://github.com/mrmagic07/cheme-fieldbook/archive/refs/heads/main.zip) · [Fillable PDF](docs/ChemE-Fieldbook-Storage-Challenge.pdf) · [Instructor key](docs/classroom.md) · [Changes in v0.2.0](docs/v0.2.0.md) · [Give feedback](https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md)
 
 Four chemical engineering calculators and eight numerical problems for students and instructors. Check your answer against a worked solution, change the inputs and export a CSV. Use the same equations in a Node.js script for a reproducible study.
 
 ## Try it in two minutes
 
-1. Extract the ZIP and open **ChemE-Fieldbook.html** in a modern browser with JavaScript enabled. The workbook runs offline. You can also use **Download raw file** on [the HTML file](ChemE-Fieldbook.html).
-2. Choose **Thermal storage**, then **Practice problems**. Can a store delivering heat for 72 hours recharge in 72 hours at the same power if discharge efficiency is 90%?
-3. Enter your answer in hours. Try the hint or expand the solution. **Load in calculator** lets you change the efficiency and find out how the inventory responds.
+1. [Try the 72-hour storage problem](https://cheme-fieldbook.ruddycourt32.chatgpt.site/#practice/charge-time). A store delivers heat for 72 hours at 90% discharge efficiency. Can it recharge in 72 hours at the same power?
+2. Enter your answer in hours and choose **Check answer**. Use the hint if you get stuck.
+3. Select **Load in calculator**. Change the discharge efficiency to 100%. How much less storage mass do you need?
 
-Each topic has two original problems. The workbook keeps solved questions in memory until you reload. There is no account requirement, tracking code or automatic submission of answers. The optional GitHub feedback links open public forms.
+Each topic has two original problems. **Copy problem link** on the website shares just the exercise. Your inputs, answers and progress stay in the tab and clear on reload. No account is required to use the calculators. The optional GitHub feedback forms are public.
+
+**Working offline?** Choose **Offline workbook** on the website or extract the ZIP and open **ChemE-Fieldbook.html** in a modern browser with JavaScript enabled. To find the same exercise, choose **Thermal storage** and then **Practice problems**.
 
 ## Explore a limiting case
 
@@ -22,10 +24,10 @@ Use **Reset example** to restore the current calculator. Inputs persist when swi
 
 | Calculator | Example result | Scope |
 | --- | --- | --- |
-| Counterflow heat exchanger | 720 kW duty and 17.85 m² area | Constant properties and two single-phase streams |
-| Sensible heat storage | 921.6 t of active inventory for 72 h | Discharge efficiency included, tank geometry excluded |
-| Pipe flow | 36.84 kPa drop over 100 m | Straight round pipe with a Darcy friction factor |
-| Binary distillation | 38.89 kmol/h overhead and 92.36% light recovery | Overall and component balances |
+| [Counterflow heat exchanger](https://cheme-fieldbook.ruddycourt32.chatgpt.site/#exchanger) | 720 kW duty and 17.85 m² area | Constant properties and two single-phase streams |
+| [Sensible heat storage](https://cheme-fieldbook.ruddycourt32.chatgpt.site/#storage) | 921.6 t of active inventory for 72 h | Discharge efficiency included, tank geometry excluded |
+| [Pipe flow](https://cheme-fieldbook.ruddycourt32.chatgpt.site/#pipe) | 36.84 kPa drop over 100 m | Straight round pipe with a Darcy friction factor |
+| [Binary distillation](https://cheme-fieldbook.ruddycourt32.chatgpt.site/#distillation) | 38.89 kmol/h overhead and 92.36% light recovery | Overall and component balances |
 
 These are independent teaching examples. The [heat recovery study](docs/heat-recovery.md) shows how to connect two models using matching temperatures. Read the [model reference](docs/models.md) before using your own data. The examples use illustrative properties and do not constitute equipment specifications.
 
@@ -50,6 +52,5 @@ console.log(result.distillateKmolH.toFixed(2)); // 38.89
 ## Contribute
 
 [Report a calculation discrepancy](https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=calculation.md) with a reproducible case and an independent expected result. See [CONTRIBUTING.md](CONTRIBUTING.md) for test and build commands. The [MIT license](LICENSE) applies to the code and bundled workbook.
-
 
 If you have a new problem, start with [the exercise guide](CONTRIBUTING.md#add-a-practice-problem). A short independent calculation and a reference for any unfamiliar property are especially useful.

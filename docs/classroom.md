@@ -2,7 +2,7 @@
 
 [Download the fillable student worksheet](ChemE-Fieldbook-Storage-Challenge.pdf) and save a copy before filling it in. You can also print it and use the QR code to find the workbook.
 
-A 15-minute activity for a chemical engineering class or study group. Use a calculator and [ChemE Fieldbook](https://github.com/mrmagic07/cheme-fieldbook). This is a simplified energy balance with illustrative fluid properties.
+A 15-minute activity for a chemical engineering class or study group. Use a calculator and [ChemE Fieldbook](https://cheme-fieldbook.ruddycourt32.chatgpt.site/). This is a simplified energy balance with illustrative fluid properties.
 
 **Learning goal** — Distinguish useful heat, stored heat and charging power. Check a calculation using a second balance.
 
@@ -16,7 +16,7 @@ A process needs 720 kW of useful heat for 72 hours. A thermal store has 90% disc
 
 ## Check in pairs · 7 minutes
 
-One partner solves by hand. The other opens **Thermal storage**, selects **Practice problems** and tries **Charging a 72-hour store**. Enter a numerical answer in hours, then choose **Load in calculator**.
+One partner solves by hand. The other opens [Charging a 72-hour store](https://cheme-fieldbook.ruddycourt32.chatgpt.site/#practice/charge-time). In the offline workbook, select **Thermal storage** and then **Practice problems**. Enter a numerical answer in hours, then choose **Load in calculator**.
 
 Keep the load at 720 kW, set the hot and cold temperatures to 425 and 275 °C and use a specific heat of 1.5 kJ/(kg·K). Use a density of 1800 kg/m³. Export the first case as CSV if you want to compare results later.
 

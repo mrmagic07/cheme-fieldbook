@@ -11,12 +11,18 @@ Small corrections to units, model limits and teaching examples are welcome. For 
 5. Run the commands below from the repository root. Include the rebuilt HTML in the same change as its source.
 
 ```sh
+node tools/build.js
 node --test
 node --check workbook/client.js
 node cli.js examples/cases.json
 node examples/heat-recovery.js
-node tools/build.js
 ```
+
+## Build the website
+
+Run `node site/build.mjs` after building the workbook. It creates a static site in `dist/` from the workbook, PDF and the files in `site/`. Do not commit the generated directory. A GitHub push runs the checks. Publishing the site is a separate step.
+
+Preview `dist/` with a local static server. Open `/#practice/charge-time`, enter an answer, and use **Copy problem link**. The copied link should open the same problem without any answers or inputs. Check the workbook and PDF downloads. The automated tests compare both files with their originals.
 
 ## Manual workbook checks
 
