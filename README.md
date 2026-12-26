@@ -1,6 +1,6 @@
 # ChemE Fieldbook
 
-[**Download the ZIP**](https://github.com/mrmagic07/cheme-fieldbook/archive/refs/heads/main.zip) · [Classroom activity](docs/classroom.md) · [Changes in v0.2.0](docs/v0.2.0.md) · [Give feedback](https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md)
+[**Download the ZIP**](https://github.com/mrmagic07/cheme-fieldbook/archive/refs/heads/main.zip) · [Fillable PDF](docs/ChemE-Fieldbook-Storage-Challenge.pdf) · [Instructor key](docs/classroom.md) · [Changes in v0.2.0](docs/v0.2.0.md) · [Give feedback](https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md)
 
 Four chemical engineering calculators and eight numerical problems for students and instructors. Check your answer against a worked solution, change the inputs and export a CSV. Use the same equations in a Node.js script for a reproducible study.
 

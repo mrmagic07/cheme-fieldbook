@@ -1,5 +1,7 @@
 # Can a 72-hour thermal store charge in 72 hours?
 
+[Download the fillable student worksheet](ChemE-Fieldbook-Storage-Challenge.pdf) and save a copy before filling it in. You can also print it and use the QR code to find the workbook.
+
 A 15-minute activity for a chemical engineering class or study group. Use a calculator and [ChemE Fieldbook](https://github.com/mrmagic07/cheme-fieldbook). This is a simplified energy balance with illustrative fluid properties.
 
 **Learning goal** — Distinguish useful heat, stored heat and charging power. Check a calculation using a second balance.
