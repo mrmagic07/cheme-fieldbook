@@ -1,0 +1,100 @@
+:root{--ink:#142f34;--muted:#53696d;--teal:#00746a;--line:#d9e3e2;--soft:#f1f6f5;--dark:#0e3434;--lime:#bbf57b;font:100%/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#f3f6f6}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{background:none;border:0;font-size:.9rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.65rem .85rem;border-radius:8px}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #368ee0;outline-offset:3px}
+button svg{height:19px;width:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.wrap{width:min(1140px,92%);margin:auto}
+header{background:var(--dark);color:white}
+.bar,.toplinks,.brand,.heading,footer,.plot-title,.legend{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.bar{min-height:76px}
+.brand{font-size:1.38rem;font-weight:730;letter-spacing:-.045em;gap:.29rem}
+.brand svg{margin-right:.42rem}
+.brand span{font-weight:410;color:#deefea}
+.offline{font-size:.86rem;color:#d3e3e0;padding-right:.45rem}
+#export{background:var(--lime);color:#133533}
+#export:enabled:hover{background:#d1ffa2}
+.tabs{background:white;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:2.1rem}
+nav button{position:relative;color:var(--muted);padding:1.1rem .1rem;border-radius:0;font-size:.94rem}
+nav button[aria-pressed=true],nav button:hover{color:var(--teal)}
+nav button[aria-pressed=true]::after{content:"";height:3px;position:absolute;inset:auto 0 -1px;background:var(--teal)}
+.heading{margin:1.85rem auto 1.5rem}
+h1{font-size:clamp(1.5rem,3vw,2.05rem);letter-spacing:-.04em;line-height:1.22}
+.heading p{color:var(--muted);margin-top:.4rem}
+#reset{background:white;box-shadow:0 0 0 1px #d0dcdb;flex-shrink:0}
+#reset:hover{background:#e7f2f0}
+.workspace{display:grid;grid-template-columns:minmax(350px,.83fr) minmax(0,1.25fr);align-items:start;gap:1.35rem}
+.panel{border:1px solid var(--line);background:white;border-radius:15px;box-shadow:0 2px 4px #193a3503}
+.inputs{padding:1.4rem 1.55rem}
+h2{font-size:1.12rem;letter-spacing:-.02em}
+fieldset{min-width:0;margin:1.05rem 0 0;padding:0;border:0}
+legend{padding:0;color:var(--teal);font-weight:690;font-size:.9rem;margin-bottom:.6rem}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem 1rem}
+label{display:flex;flex-direction:column;justify-content:flex-end;gap:.38rem;font-size:.88rem;min-width:0;font-weight:530}
+.field{display:flex;align-items:center;background:#fbfcfc;border:1px solid #c9d6d5;min-height:44px;border-radius:8px;padding:0 .65rem;gap:.15rem;color:var(--muted);font-size:.84rem;font-weight:430;white-space:nowrap}
+.field:focus-within{background:white;border-color:var(--teal);box-shadow:0 0 0 3px #00746a22}
+input{padding:0;width:100%;min-width:0;outline:none;border:none;background:none;color:var(--ink);font-size:1rem;font-weight:570;font-variant-numeric:tabular-nums;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+#inputnote,.caption{font-size:.86rem;color:var(--muted);line-height:1.5}
+#inputnote{border-top:1px solid var(--line);margin-top:1.2rem;padding-top:1rem}
+#live{background:#104743;color:white;border-radius:15px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:1.35rem 1.5rem;gap:1.05rem 1.35rem}
+#live:empty{display:none}
+.metric{min-width:0;font-variant-numeric:tabular-nums}
+.metric span{display:block;color:#daeeea;font-size:.88rem}
+.metric b{display:inline-block;font-size:1.24rem;font-weight:610;letter-spacing:-.025em;line-height:1.35;margin-top:.18rem;overflow-wrap:anywhere;max-width:100%}
+.metric small{margin-left:.32rem;color:#d3e7e4;font-size:.87rem}
+.metric:first-child{grid-column:1/-1;border-bottom:1px solid #ffffff34;padding-bottom:.85rem}
+.metric:first-child b{font-size:2.38rem;color:var(--lime)}
+.metric:first-child small{font-size:1.17rem}
+#plot{margin-top:1.15rem;padding:1.25rem 1.55rem}
+.plot-title{flex-wrap:wrap;gap:.4rem}
+.legend{font-size:.84rem;color:var(--muted);gap:.8rem}
+.legend span:before{content:"";display:inline-block;width:.63rem;height:.63rem;border-radius:50%;margin-right:.3rem;background:var(--color)}
+#plot svg{display:block;width:100%;margin:.55rem auto;max-height:218px;font:500 14px "Segoe UI",sans-serif;overflow:visible}
+#alert{background:#fff4df;color:#83430c;padding:1.25rem;border-radius:12px;border:1px solid #edcc9e;margin-bottom:1rem}
+details{margin-top:1.3rem}
+summary{padding:1.1rem 1.5rem;font-weight:650}
+summary::marker{color:var(--teal)}
+#method{padding:0 1.55rem 1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;line-height:1.7;color:var(--muted)}
+#method div{font-variant-numeric:tabular-nums;color:var(--ink)}
+footer{font-size:.83rem;color:var(--muted);padding:1.15rem .1rem 2rem}
+[hidden]{display:none!important}
+@media(max-width:900px){
+  .workspace{grid-template-columns:1fr 1.18fr;gap:1rem}
+  .inputs,#plot,#live{padding:1.1rem}
+  #live{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  nav{gap:1.15rem;justify-content:space-between}
+  .heading{margin:1.4rem 0}
+  .heading p{font-size:.94rem}
+}
+@media(max-width:760px){
+  .workspace,#method{grid-template-columns:1fr}
+  nav{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .6rem;padding:.35rem 0}
+  nav button{padding:.6rem .2rem;font-size:.87rem;justify-content:start;gap:.45rem}
+  nav button[aria-pressed=true]{background:#e5f4ef;border-radius:7px}
+  nav button[aria-pressed=true]::after,.offline{display:none}
+  .heading{display:block;margin:1rem 0}
+  #reset{padding:.5rem .7rem;margin-top:.8rem}
+  .brand{font-size:1.12rem}
+  .brand svg{width:29px;margin-right:.18rem}
+  .bar{min-height:62px;gap:.5rem}
+  #export{font-size:.83rem;padding:.5rem .6rem;gap:.3rem}
+  .fields{gap:.75rem}
+  .wrap{width:min(94%,560px)}
+  .field{padding:0 .45rem;font-size:.78rem}
+  .inputs,#plot,#live{padding:1rem}
+  #plot svg{font-size:17px}
+  .metric:first-child b{font-size:2rem}
+  summary{padding:1rem}
+}
+@media(max-width:365px){
+  nav button{font-size:.8rem}
+  nav svg,#export svg{display:none}
+  .brand{font-size:1rem}
+  label{font-size:.83rem}
+}
+@media print{header,nav,#reset,footer{display:none}.workspace{display:block}.panel,#live{break-inside:avoid}#live{background:white;margin-top:1rem}#live *{color:#101010!important}.wrap{width:100%}}

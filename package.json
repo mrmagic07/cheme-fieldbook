@@ -1,0 +1,14 @@
+{
+  "name": "cheme-fieldbook",
+  "version": "0.1.0",
+  "description": "Four chemical engineering balances and transport models with an offline workbook.",
+  "main": "lib/models.js",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node --test",
+    "example": "node cli.js examples/cases.json"
+  }
+}

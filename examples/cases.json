@@ -1,0 +1,6 @@
+[
+  {"model":"exchanger","input":{"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":4,"coldCp":4,"uWm2K":600}},
+  {"model":"storage","input":{"loadKW":720,"hours":72,"efficiencyPct":90,"cp":1.5,"densityKgM3":1800,"hotC":425,"coldC":275}},
+  {"model":"pipe","input":{"flowM3H":18,"diameterMm":65,"lengthM":100,"densityKgM3":998,"viscosityMPas":1,"roughnessMm":0.045}},
+  {"model":"distillation","input":{"feedKmolH":100,"zF":0.4,"xD":0.95,"xB":0.05}}
+]

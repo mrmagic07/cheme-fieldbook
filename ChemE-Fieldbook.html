@@ -1,0 +1,486 @@
+<!doctype html>
+<!-- MIT License
+
+Copyright (c) 2026 ChemE Fieldbook contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished
+to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ChemE Fieldbook · Process calculations</title>
+<style>:root{--ink:#142f34;--muted:#53696d;--teal:#00746a;--line:#d9e3e2;--soft:#f1f6f5;--dark:#0e3434;--lime:#bbf57b;font:100%/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#f3f6f6}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{background:none;border:0;font-size:.9rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.65rem .85rem;border-radius:8px}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #368ee0;outline-offset:3px}
+button svg{height:19px;width:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.wrap{width:min(1140px,92%);margin:auto}
+header{background:var(--dark);color:white}
+.bar,.toplinks,.brand,.heading,footer,.plot-title,.legend{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.bar{min-height:76px}
+.brand{font-size:1.38rem;font-weight:730;letter-spacing:-.045em;gap:.29rem}
+.brand svg{margin-right:.42rem}
+.brand span{font-weight:410;color:#deefea}
+.offline{font-size:.86rem;color:#d3e3e0;padding-right:.45rem}
+#export{background:var(--lime);color:#133533}
+#export:enabled:hover{background:#d1ffa2}
+.tabs{background:white;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:2.1rem}
+nav button{position:relative;color:var(--muted);padding:1.1rem .1rem;border-radius:0;font-size:.94rem}
+nav button[aria-pressed=true],nav button:hover{color:var(--teal)}
+nav button[aria-pressed=true]::after{content:"";height:3px;position:absolute;inset:auto 0 -1px;background:var(--teal)}
+.heading{margin:1.85rem auto 1.5rem}
+h1{font-size:clamp(1.5rem,3vw,2.05rem);letter-spacing:-.04em;line-height:1.22}
+.heading p{color:var(--muted);margin-top:.4rem}
+#reset{background:white;box-shadow:0 0 0 1px #d0dcdb;flex-shrink:0}
+#reset:hover{background:#e7f2f0}
+.workspace{display:grid;grid-template-columns:minmax(350px,.83fr) minmax(0,1.25fr);align-items:start;gap:1.35rem}
+.panel{border:1px solid var(--line);background:white;border-radius:15px;box-shadow:0 2px 4px #193a3503}
+.inputs{padding:1.4rem 1.55rem}
+h2{font-size:1.12rem;letter-spacing:-.02em}
+fieldset{min-width:0;margin:1.05rem 0 0;padding:0;border:0}
+legend{padding:0;color:var(--teal);font-weight:690;font-size:.9rem;margin-bottom:.6rem}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem 1rem}
+label{display:flex;flex-direction:column;justify-content:flex-end;gap:.38rem;font-size:.88rem;min-width:0;font-weight:530}
+.field{display:flex;align-items:center;background:#fbfcfc;border:1px solid #c9d6d5;min-height:44px;border-radius:8px;padding:0 .65rem;gap:.15rem;color:var(--muted);font-size:.84rem;font-weight:430;white-space:nowrap}
+.field:focus-within{background:white;border-color:var(--teal);box-shadow:0 0 0 3px #00746a22}
+input{padding:0;width:100%;min-width:0;outline:none;border:none;background:none;color:var(--ink);font-size:1rem;font-weight:570;font-variant-numeric:tabular-nums;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+#inputnote,.caption{font-size:.86rem;color:var(--muted);line-height:1.5}
+#inputnote{border-top:1px solid var(--line);margin-top:1.2rem;padding-top:1rem}
+#live{background:#104743;color:white;border-radius:15px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:1.35rem 1.5rem;gap:1.05rem 1.35rem}
+#live:empty{display:none}
+.metric{min-width:0;font-variant-numeric:tabular-nums}
+.metric span{display:block;color:#daeeea;font-size:.88rem}
+.metric b{display:inline-block;font-size:1.24rem;font-weight:610;letter-spacing:-.025em;line-height:1.35;margin-top:.18rem;overflow-wrap:anywhere;max-width:100%}
+.metric small{margin-left:.32rem;color:#d3e7e4;font-size:.87rem}
+.metric:first-child{grid-column:1/-1;border-bottom:1px solid #ffffff34;padding-bottom:.85rem}
+.metric:first-child b{font-size:2.38rem;color:var(--lime)}
+.metric:first-child small{font-size:1.17rem}
+#plot{margin-top:1.15rem;padding:1.25rem 1.55rem}
+.plot-title{flex-wrap:wrap;gap:.4rem}
+.legend{font-size:.84rem;color:var(--muted);gap:.8rem}
+.legend span:before{content:"";display:inline-block;width:.63rem;height:.63rem;border-radius:50%;margin-right:.3rem;background:var(--color)}
+#plot svg{display:block;width:100%;margin:.55rem auto;max-height:218px;font:500 14px "Segoe UI",sans-serif;overflow:visible}
+#alert{background:#fff4df;color:#83430c;padding:1.25rem;border-radius:12px;border:1px solid #edcc9e;margin-bottom:1rem}
+details{margin-top:1.3rem}
+summary{padding:1.1rem 1.5rem;font-weight:650}
+summary::marker{color:var(--teal)}
+#method{padding:0 1.55rem 1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;line-height:1.7;color:var(--muted)}
+#method div{font-variant-numeric:tabular-nums;color:var(--ink)}
+footer{font-size:.83rem;color:var(--muted);padding:1.15rem .1rem 2rem}
+[hidden]{display:none!important}
+@media(max-width:900px){
+  .workspace{grid-template-columns:1fr 1.18fr;gap:1rem}
+  .inputs,#plot,#live{padding:1.1rem}
+  #live{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  nav{gap:1.15rem;justify-content:space-between}
+  .heading{margin:1.4rem 0}
+  .heading p{font-size:.94rem}
+}
+@media(max-width:760px){
+  .workspace,#method{grid-template-columns:1fr}
+  nav{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .6rem;padding:.35rem 0}
+  nav button{padding:.6rem .2rem;font-size:.87rem;justify-content:start;gap:.45rem}
+  nav button[aria-pressed=true]{background:#e5f4ef;border-radius:7px}
+  nav button[aria-pressed=true]::after,.offline{display:none}
+  .heading{display:block;margin:1rem 0}
+  #reset{padding:.5rem .7rem;margin-top:.8rem}
+  .brand{font-size:1.12rem}
+  .brand svg{width:29px;margin-right:.18rem}
+  .bar{min-height:62px;gap:.5rem}
+  #export{font-size:.83rem;padding:.5rem .6rem;gap:.3rem}
+  .fields{gap:.75rem}
+  .wrap{width:min(94%,560px)}
+  .field{padding:0 .45rem;font-size:.78rem}
+  .inputs,#plot,#live{padding:1rem}
+  #plot svg{font-size:17px}
+  .metric:first-child b{font-size:2rem}
+  summary{padding:1rem}
+}
+@media(max-width:365px){
+  nav button{font-size:.8rem}
+  nav svg,#export svg{display:none}
+  .brand{font-size:1rem}
+  label{font-size:.83rem}
+}
+@media print{header,nav,#reset,footer{display:none}.workspace{display:block}.panel,#live{break-inside:avoid}#live{background:white;margin-top:1rem}#live *{color:#101010!important}.wrap{width:100%}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#b9f574"/><g fill="none" stroke="#103632" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 12h22L9 28h22M9 20h22"/><circle cx="9" cy="20" r="2" fill="#b9f574"/><circle cx="31" cy="20" r="2" fill="#b9f574"/></g></svg>ChemE <span>Fieldbook</span></div>
+    <div class="toplinks"><span class="offline">Offline workbook</span>
+    <button id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button></div>
+  </div>
+</header>
+<div class="tabs"><nav class="wrap" aria-label="Calculators" id="tabs"></nav></div>
+<main class="wrap">
+  <div class="heading"><div><h1 id="title"></h1><p id="intro"></p></div>
+  <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>Reset example</button></div>
+  <noscript>Open this file with JavaScript enabled to use the calculators.</noscript>
+  <div class="workspace">
+    <section class="panel inputs"><h2>Inputs</h2>
+      <form id="inputs"></form>
+      <p id="inputnote"></p>
+    </section>
+    <section id="results" aria-label="Calculation results">
+      <div role="alert" id="alert" hidden></div>
+      <div id="live" aria-live="polite"></div>
+      <div id="plot" class="panel" hidden></div>
+    </section>
+  </div>
+  <details id="details" class="panel"><summary>Equations &amp; assumptions</summary><div id="method"></div></details>
+  <footer>Educational estimates only. Verify properties and assumptions before using a result.<span>v0.1.0</span></footer>
+</main>
+<script>// One numerical core for the offline workbook, Node.js API and command line.
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.ChemE = factory();
+})(globalThis, function () {
+  'use strict';
+
+  function check(condition, message) {
+    if (!condition) throw new RangeError(message);
+  }
+
+  function validate(input, required, exceptions = []) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) {
+      throw new TypeError('Provide an object with named inputs.');
+    }
+    for (const key of Object.keys(input)) {
+      if (!required.includes(key)) throw new TypeError('Unknown field ' + key + '.');
+    }
+    for (const key of required) {
+      if (!Object.hasOwn(input, key) || !Number.isFinite(input[key])) {
+        throw new TypeError('Enter a finite number for ' + key + '.');
+      }
+      if (!exceptions.includes(key)) check(input[key] > 0, key + ' must be positive.');
+    }
+  }
+
+  function result(values, zeroAllowed = []) {
+    for (const [name, value] of Object.entries(values)) {
+      if (typeof value !== 'number') continue;
+      check(Number.isFinite(value) && (zeroAllowed.includes(name) || value > 0),
+        'Numerical range exceeded for ' + name + '. Check the input units and magnitudes.');
+    }
+    return values;
+  }
+
+  // Symmetric, including the removable singularity when both approaches match.
+  function logMean(a, b) {
+    const hi = Math.max(a, b), lo = Math.min(a, b);
+    if (lo === hi) return hi;
+    const gap = hi - lo;
+    const denominator = gap < lo ? Math.log1p(gap / lo) : Math.log(hi) - Math.log(lo);
+    return gap / denominator;
+  }
+
+  function exchanger(input) {
+    const temperatures = ['hotInC', 'hotOutC', 'coldInC'];
+    validate(input, [...temperatures, 'hotKgS', 'hotCp', 'coldKgS', 'coldCp', 'uWm2K'], temperatures);
+    const {hotInC, hotOutC, coldInC, hotKgS, hotCp, coldKgS, coldCp, uWm2K} = input;
+    check(temperatures.every(k => input[k] > -273.15), 'Temperatures must exceed absolute zero.');
+    check(hotInC > hotOutC, 'Hot inlet must be warmer than hot outlet.');
+    const dutyKW = hotKgS * hotCp * (hotInC - hotOutC);
+    const coldOutC = coldInC + dutyKW / (coldKgS * coldCp);
+    const approach1K = hotInC - coldOutC;
+    const approach2K = hotOutC - coldInC;
+    check(approach2K > 0, 'Hot outlet must be warmer than cold inlet.');
+    check(approach1K > 0, 'Cold outlet reaches or exceeds hot inlet. Increase cold flow or reduce the duty.');
+    check(coldOutC > coldInC, 'Cold temperature rise is too small to resolve.');
+    const lmtdK = logMean(approach1K, approach2K);
+    const areaM2 = 1000 * dutyKW / (uWm2K * lmtdK);
+    return result({areaM2, dutyKW, coldOutC, lmtdK, approach1K, approach2K}, ['coldOutC']);
+  }
+
+  function storage(input) {
+    const temperatures = ['hotC', 'coldC'];
+    validate(input, ['loadKW', 'hours', 'efficiencyPct', 'cp', 'densityKgM3', ...temperatures], temperatures);
+    const {loadKW, hours, efficiencyPct, cp, densityKgM3, hotC, coldC} = input;
+    check(efficiencyPct <= 100, 'Discharge efficiency cannot exceed 100%.');
+    check(coldC > -273.15 && hotC > coldC, 'Hot temperature must exceed cold temperature, both above absolute zero.');
+    const deliveredMWh = loadKW * hours / 1000;
+    const requiredMWh = deliveredMWh * 100 / efficiencyPct;
+    const spanK = hotC - coldC;
+    // 1 MWh = 3.6 million kJ. Inventory excludes tank heels and freeboard.
+    const massT = requiredMWh * 3600 / (cp * spanK);
+    const volumeM3 = massT * 1000 / densityKgM3;
+    return result({massT, volumeM3, requiredMWh, deliveredMWh, spanK});
+  }
+
+  // Solve Colebrook in x = 1/sqrt(f). The residual is strictly increasing.
+  function colebrook(re, relative) {
+    const residual = x => x + 2 * Math.log10(relative / 3.7 + 2.51 * x / re);
+    let low = 1, high = 32;
+    check(residual(low) < 0 && residual(high) > 0, 'Unable to bracket the Colebrook root.');
+    for (let i = 0; i < 60; i++) {
+      const mid = (low + high) / 2;
+      if (residual(mid) < 0) low = mid;
+      else high = mid;
+    }
+    return 1 / ((low + high) / 2) ** 2;
+  }
+
+  function pipe(input) {
+    validate(input, ['flowM3H', 'diameterMm', 'lengthM', 'densityKgM3', 'viscosityMPas', 'roughnessMm'],
+      ['roughnessMm']);
+    const {flowM3H, diameterMm, lengthM, densityKgM3, viscosityMPas, roughnessMm} = input;
+    const relative = roughnessMm / diameterMm;
+    check(relative >= 0 && relative <= 0.05, 'Roughness must be between 0 and 5% of inside diameter.');
+    const diameterM = diameterMm / 1000;
+    const velocityMS = flowM3H / (3600 * Math.PI * diameterM ** 2 / 4);
+    const reynolds = densityKgM3 * velocityMS * diameterM / (viscosityMPas / 1000);
+    check(reynolds <= 1e8, 'Reynolds number exceeds the model limit of 100 million.');
+    const common = result({reynolds, velocityMS});
+    if (reynolds >= 2300 && reynolds < 4000) {
+      return {...common, regime: 'Transition', darcy: null, lossKPa: null, hydraulicW: null};
+    }
+    const laminar = reynolds < 2300;
+    const darcy = laminar ? 64 / reynolds : colebrook(reynolds, relative);
+    const lossKPa = darcy * (lengthM / diameterM) * densityKgM3 * velocityMS ** 2 / 2000;
+    const hydraulicW = lossKPa * 1000 * flowM3H / 3600;
+    return result({lossKPa, ...common, darcy, hydraulicW, regime: laminar ? 'Laminar' : 'Turbulent'});
+  }
+
+  function distillation(input) {
+    validate(input, ['feedKmolH', 'zF', 'xD', 'xB'], ['xB']);
+    const {feedKmolH, zF, xD, xB} = input;
+    check(0 <= xB && xB < zF && zF < xD && xD <= 1,
+      'Use mole fractions satisfying 0 ≤ xB < zF < xD ≤ 1.');
+    const distillateKmolH = feedKmolH * ((zF - xB) / (xD - xB));
+    const bottomsKmolH = feedKmolH * ((xD - zF) / (xD - xB));
+    const recoveryPct = 100 * (distillateKmolH / feedKmolH) * (xD / zF);
+    const heavyRecoveryPct = 100 * (bottomsKmolH / feedKmolH) * ((1 - xB) / (1 - zF));
+    return result({distillateKmolH, bottomsKmolH, recoveryPct, heavyRecoveryPct});
+  }
+  return Object.freeze({exchanger, storage, pipe, distillation});
+});</script>
+<script>const examples = [{"model":"exchanger","input":{"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":4,"coldCp":4,"uWm2K":600}},{"model":"storage","input":{"loadKW":720,"hours":72,"efficiencyPct":90,"cp":1.5,"densityKgM3":1800,"hotC":425,"coldC":275}},{"model":"pipe","input":{"flowM3H":18,"diameterMm":65,"lengthM":100,"densityKgM3":998,"viscosityMPas":1,"roughnessMm":0.045}},{"model":"distillation","input":{"feedKmolH":100,"zF":0.4,"xD":0.95,"xB":0.05}}];</script>
+<script>'use strict';
+const el = id => document.getElementById(id);
+const hot = '#c94d29', cold = '#116dc0', teal = '#00776e', muted = '#506569';
+const screens = {
+  exchanger: {
+    name: 'Heat exchanger', icon: 'M2 6h20L2 18h20M6 3v6m12 6v6',
+    title: 'Counterflow heat exchanger',
+    intro: 'Estimate heat duty, cold outlet temperature and the required surface area.',
+    fields: [
+      ['Hot stream', ['hotInC','Inlet temperature','°C'],['hotOutC','Outlet temperature','°C'],['hotKgS','Mass flow','kg/s'],['hotCp','Specific heat','kJ/kg·K']],
+      ['Cold stream', ['coldInC','Inlet temperature','°C'],['coldKgS','Mass flow','kg/s'],['coldCp','Specific heat','kJ/kg·K'],['uWm2K','Overall U','W/m²·K']]
+    ],
+    results: {areaM2:['Required area','m²'],dutyKW:['Heat duty','kW'],coldOutC:['Cold outlet','°C'],lmtdK:['LMTD','K'],approach1K:['Hot inlet approach','K'],approach2K:['Hot outlet approach','K']},
+    note: 'Both terminal temperature differences must stay positive. Try a cold flow of 3 kg/s to see the equal-difference limit.',
+    formula: 'Q = ṁₕ cₚ,ₕ (Tₕ,in − Tₕ,out)<br>T꜀,out = T꜀,in + Q / (ṁ꜀ cₚ,꜀)<br>a = Tₕ,in − T꜀,out · b = Tₕ,out − T꜀,in<br>LMTD = (a − b) / ln(a / b), or a when a = b<br>A = 1000 Q / (U × LMTD) for Q in kW',
+    limits: 'Ideal counterflow, steady single-phase streams, constant specific heats and U, no heat loss. The surface area assumes a correction factor of 1. Use a separate model for boiling, condensation or multipass exchangers.'
+  },
+  storage: {
+    name: 'Thermal storage', icon:'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
+    title: 'Sensible heat storage',
+    intro: 'Size the active inventory needed to supply a constant thermal load.',
+    fields: [
+      ['Heat demand',['loadKW','Delivered load','kW'],['hours','Duration','h'],['efficiencyPct','Discharge efficiency','%']],
+      ['Storage medium',['hotC','Hot temperature','°C'],['coldC','Cold temperature','°C'],['cp','Specific heat','kJ/kg·K'],['densityKgM3','Density','kg/m³']]
+    ],
+    results: {massT:['Active inventory','t'],volumeM3:['Active volume','m³'],requiredMWh:['Stored energy','MWh'],deliveredMWh:['Useful heat','MWh'],spanK:['Temperature span','K']},
+    note: 'The example uses illustrative fluid properties. Enter your own values for the operating range. This case is independent of the heat exchanger example.',
+    formula: 'Eᵤ = Load × hours / 1000 in MWh<br>Eₛ = Eᵤ / (efficiency % / 100)<br>m = 3600 Eₛ / [cₚ (Tₕ − T꜀)] in tonnes<br>V = 1000 m / ρ in m³',
+    limits: 'Constant density and heat capacity. Discharge efficiency relates stored heat to delivered heat. The estimate excludes standby losses, charging performance, phase changes, tank heels, thermal expansion and freeboard. Check fluid limits separately.'
+  },
+  pipe: {
+    name:'Pipe flow', icon:'M2 5h11a6 6 0 0 1 6 6v10m-6 0V12a1 1 0 0 0-1-1H2M5 3v10m6 5h10',
+    title:'Straight-pipe pressure drop',
+    intro:'Calculate flow regime, Darcy friction factor and hydraulic power.',
+    fields: [
+      ['Flow and geometry',['flowM3H','Volume flow','m³/h'],['diameterMm','Inside diameter','mm'],['lengthM','Pipe length','m'],['roughnessMm','Roughness','mm']],
+      ['Fluid properties',['densityKgM3','Density','kg/m³'],['viscosityMPas','Dynamic viscosity','mPa·s']]
+    ],
+    results: {lossKPa:['Pressure drop','kPa'],reynolds:['Reynolds number',''],velocityMS:['Velocity','m/s'],regime:['Regime',''],darcy:['Darcy factor',''],hydraulicW:['Hydraulic power','W']},
+    note:'Use absolute roughness in mm. Enter zero for an ideal smooth pipe. The Darcy factor is four times the Fanning factor.',
+    formula:'v = 4q / (πD²) · Re = ρvD / μ<br>Laminar flow uses f = 64 / Re<br>Turbulent flow solves x = −2 log₁₀[ε/(3.7D) + 2.51x/Re], x = 1/√f<br>ΔP = f (L/D) ρv² / 2 in Pa · P = ΔP q in W',
+    limits:'The model uses SI units internally. Steady, fully developed flow of an incompressible Newtonian fluid in a round pipe. Excludes fittings, elevation and pump efficiency. The workbook withholds predictions for 2300 ≤ Re < 4000. Model limits are Re ≤ 10⁸ and ε/D ≤ 0.05.'
+  },
+  distillation: {
+    name:'Distillation', icon:'M8 6a4 4 0 0 1 8 0v12a4 4 0 0 1-8 0ZM8 8h8M8 12h8M8 16h8M2 11h6m8-6h6m-6 14h6',
+    title:'Binary distillation balance',
+    intro:'Find the product flow rates and recovery of each component.',
+    fields: [
+      ['Feed',['feedKmolH','Molar flow','kmol/h'],['zF','Light fraction, zF','']],
+      ['Products · light mole fractions',['xD','Distillate, xD',''],['xB','Bottoms, xB','']]
+    ],
+    results:{distillateKmolH:['Distillate rate','kmol/h'],bottomsKmolH:['Bottoms','kmol/h'],recoveryPct:['Light recovery','%'],heavyRecoveryPct:['Heavy recovery','%']},
+    note:'Use fractions from 0 to 1. For example, enter 0.40 for a feed containing 40 mol% of the lighter component.',
+    formula:'Overall balance · F = D + B<br>Light balance · F zF = D xD + B xB<br>D = F (zF − xB) / (xD − xB)<br>Light recovery = 100 D xD / (F zF)<br>Heavy recovery = 100 B (1 − xB) / [F (1 − zF)]',
+    limits:'Steady state with one feed, two nonzero products and no reaction or side draw. The light component is enriched overhead. These balances do not establish equilibrium feasibility, reflux, energy demand or the required number of stages.'
+  }
+};
+const defaults = Object.fromEntries(examples.map(e => [e.model, e.input]));
+const drafts = Object.fromEntries(examples.map(e => [e.model, {...e.input}]));
+let active, report;
+function fmt(x) {
+  if (x === null) return '—';
+  if (typeof x !== 'number') return x;
+  if (Math.abs(x) >= 1e7 || (x && Math.abs(x) < 0.001)) return x.toExponential(3);
+  return x.toLocaleString('en-US',{maximumSignificantDigits:6});
+}
+const tick = x => Math.abs(x) > 1e5 || (x !== 0 && Math.abs(x) < 0.01) ? x.toExponential(1) : +x.toPrecision(4);
+function line(x1,y1,x2,y2,color,width=1) {
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round"/>';
+}
+function label(x,y,value,color=muted,anchor='middle') {
+  return '<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+anchor+'">'+value+'</text>';
+}
+function endpoint(x,y,color) {
+  return '<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+color+'" stroke="white" stroke-width="2"/>';
+}
+function graph(tag, description, series, bottom, top, leftText, rightText) {
+  let svg = '';
+  for (let step=0;step<=4;step++) {
+    const y = 174 - step * 38;
+    svg += line(88,y,504,y,'#dae4e3') + label(76,y+5,tick(bottom+(top-bottom)*(step/4)),muted,'end');
+  }
+  for (const [,color,a,b] of series) {
+    const y = v => 174 - (v-bottom)/(top-bottom) * 152;
+    svg += line(88,y(a),504,y(b),color,3.5) + endpoint(88,y(a),color) + endpoint(504,y(b),color);
+  }
+  return plot(tag,description,series,svg+label(88,204,leftText,muted,'start')+label(504,204,rightText,muted,'end'));
+}
+function plot(tag,description,series,body) {
+  return '<div class="plot-title"><h2>'+tag+'</h2><div class="legend">'+series.map(([name,color])=>'<span style="--color:'+color+'">'+name+'</span>').join('')+'</div></div>'+
+    '<svg viewBox="0 0 530 220" role="img" aria-label="'+tag+'. '+description+'">'+body+'</svg><p class="caption">'+description+'</p>';
+}
+function visualize(i,r) {
+  switch (active) {
+    case 'exchanger':
+      return graph('Temperature vs. heat transferred','The cold stream flows right to left. The minimum approach is '+fmt(Math.min(r.approach1K,r.approach2K))+' K.',
+        [['Hot · °C',hot,i.hotInC,i.hotOutC],['Cold · °C',cold,r.coldOutC,i.coldInC]],
+        i.coldInC,i.hotInC,'0 kW · hot inlet',tick(r.dutyKW)+' kW · hot outlet');
+    case 'storage':
+      return graph('Stored heat during discharge','After '+fmt(i.hours)+' h the active inventory has supplied '+fmt(r.deliveredMWh)+' MWh of useful heat.',
+        [['Energy · MWh',teal,r.requiredMWh,0]],0,r.requiredMWh,'0 h',tick(i.hours)+' h');
+    case 'pipe':
+      return graph('Cumulative pressure loss','At fixed flow and diameter, doubling the length doubles the frictional pressure loss.',
+        [['Loss · kPa',teal,0,r.lossKPa]],0,r.lossKPa,'0 m',tick(i.lengthM)+' m');
+    case 'distillation': {
+      let body='';
+      [['Feed',i.feedKmolH,i.zF],['Distillate',r.distillateKmolH,i.xD],['Bottoms',r.bottomsKmolH,i.xB]].forEach(([name,rate,frac],idx)=>{
+        const y = 10 + idx * 72;
+        body += label(12,y+10,name,muted,'start') + label(517,y+10,tick(rate)+' kmol/h',muted,'end');
+        const w = 505 * rate / i.feedKmolH;
+        body += '<rect x="12" y="'+(y+22)+'" width="'+w+'" height="22" fill="'+cold+'"/><rect x="12" y="'+(y+22)+'" width="'+(w*frac)+'" height="22" fill="'+hot+'"/>';
+      });
+      return plot('Component flows','Bar length shows molar flow. The two product streams add up to the feed.',[['Light',hot],['Heavy',cold]],body);
+    }
+  }
+}
+function display(model) {
+  active = model;
+  const screen = screens[active];
+  for (const b of el('tabs').children) b.setAttribute('aria-pressed',String(b.dataset.model === active));
+  el('title').textContent = screen.title;
+  el('intro').textContent = screen.intro;
+  el('inputs').innerHTML = screen.fields.map(([group,...fields])=>
+    '<fieldset><legend>'+group+'</legend><div class="fields">'+fields.map(([key,title,unit])=>
+      '<label>'+title+'<span class="field"><input type="number" step="any" name="'+key+'" required aria-label="'+group+' · '+title+' '+unit+'">'+unit+'</span></label>'
+    ).join('')+'</div></fieldset>'
+  ).join('');
+  for (const field of el('inputs').elements) if (field.name) field.value = drafts[active][field.name];
+  el('inputnote').textContent=screen.note;
+  el('method').innerHTML='<div>'+screen.formula+'</div><p>'+screen.limits+'</p>';
+  calculate();
+}
+function calculate() {
+  const screen = screens[active], input = {};
+  let missing;
+  for (const field of el('inputs').elements) if (field.name) {
+    drafts[active][field.name] = field.value;
+    if (!Number.isFinite(field.valueAsNumber)) missing ??= field;
+    input[field.name] = field.valueAsNumber;
+  }
+  report=null;
+  el('live').replaceChildren();
+  el('plot').hidden=true;
+  el('alert').hidden=true;
+  el('export').disabled=true;
+  try {
+    if (missing) throw new Error('Enter a value for '+missing.getAttribute('aria-label')+'.');
+    const output = ChemE[active](input);
+    const transition = output.regime === 'Transition';
+    const metrics = Object.entries(screen.results).map(([key,[title,unit]])=>{
+      const value = output[key];
+      return '<div class="metric"><span>'+title+'</span><b>'+fmt(value)+'</b><small>'+(value===null?'':unit)+'</small></div>';
+    });
+    el('live').innerHTML=metrics.join('');
+    if (transition) {
+      el('alert').textContent = 'Transitional flow. Friction factor, pressure drop and hydraulic power are uncertain for 2300 ≤ Re < 4000.';
+      el('alert').hidden = false;
+    } else {
+      el('plot').innerHTML = visualize(input,output);
+      el('plot').hidden = false;
+    }
+    report = {input,output};
+    el('export').disabled=false;
+  } catch (error) {
+    let message=error.message;
+    for (const [group,...fields] of screen.fields) for (const [key,label] of fields) {
+      if (message.startsWith(key+' ')) message=group+' · '+label+message.slice(key.length);
+    }
+    el('alert').textContent=message;
+    el('alert').hidden=false;
+  }
+}
+function exportCsv() {
+  if (!report) return;
+  const screen=screens[active];
+  const rows=[['model','section','key','quantity','value','unit']];
+  for (const [group,...fields] of screen.fields) {
+    for (const [key,name,unit] of fields) rows.push([active,'input',key,group+' / '+name,report.input[key],unit]);
+  }
+  for (const [key,[name,unit]] of Object.entries(screen.results)) {
+    rows.push([active,'output',key,name,report.output[key] ?? 'Unavailable in transition',unit]);
+  }
+  const csv=rows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+csv+'\r\n'],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='cheme-'+active+'.csv';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+for (const [id,screen] of Object.entries(screens)) {
+  const button = document.createElement('button');
+  button.dataset.model = id;
+  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+screen.icon+'"/></svg>'+screen.name;
+  button.addEventListener('click',()=>display(id));
+  el('tabs').append(button);
+}
+el('inputs').addEventListener('input',calculate);
+el('inputs').addEventListener('submit',event=>event.preventDefault());
+el('reset').addEventListener('click',()=>{drafts[active]={...defaults[active]}; display(active);});
+el('export').addEventListener('click',exportCsv);
+display('exchanger');</script>
+</body>
+</html>

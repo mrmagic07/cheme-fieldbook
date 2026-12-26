@@ -1,0 +1,24 @@
+name: Check models and workbook
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test
+      - run: node --check workbook/client.js
+      - run: node cli.js examples/cases.json
+      - run: node examples/heat-recovery.js
+      - run: node tools/build.js
+      - run: git diff --exit-code -- ChemE-Fieldbook.html
