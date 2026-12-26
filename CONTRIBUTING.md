@@ -50,3 +50,11 @@ Use the model output name for `key`. A derived answer needs a separate check in 
 4. Rebuild the workbook, check the browser and run the automated checks. Link the fix, the test and the affected version in the original report when responding.
 
 For a change in teaching material, explain which step caused confusion and show the corrected example. Credit contributors only with their permission.
+
+## Check the three-minute challenge
+
+The scenarios in [challenge.json](examples/challenge.json) each refer to an existing worked problem and change one input. Check the unchanged and changed cases by hand. Keep the correct answer, units and assumptions consistent with both. Run `node tools/build.js` and `node --test`.
+
+Try a wrong choice and a correct choice. Switch to a calculator, return to the challenge, finish and try again. Copy the link and a sample note. The link should open a fresh challenge in another tab. The note should include just the topic, version and comment. Test the manual copy fallback in a browser where clipboard access is unavailable.
+
+If someone sends feedback privately, ask before quoting or identifying them. A reproducible report can use synthetic inputs and your own words. Document the observed behaviour, expected result, independent calculation and regression test. Link a fix to a public report when one exists.

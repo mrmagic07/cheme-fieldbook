@@ -39,11 +39,13 @@ test('every website download matches the corresponding repository file byte for 
 
 test('links in the classroom activity and README open existing workbook sections', () => {
   const routes = new Set(Object.keys(require('..')));
+  routes.add('challenge');
   for (const problem of require('../examples/practice.json')) routes.add('practice/' + problem.id);
   for (const file of ['README.md', 'docs/classroom.md']) {
     const text = readFileSync(join(root, file), 'utf8');
     const targets = [...text.matchAll(/\.chatgpt\.site\/#([^)]+)\)/g)].map(m => m[1]);
     assert.ok(targets.includes('practice/charge-time'));
+    assert.ok(targets.includes('challenge'));
     for (const target of targets) assert.ok(routes.has(target), file + ' links to ' + target);
   }
   assert.ok(html.includes('href="#practice/charge-time"'));

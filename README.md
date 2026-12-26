@@ -1,10 +1,18 @@
 # ChemE Fieldbook
 
-[**Open the calculators**](https://cheme-fieldbook.ruddycourt32.chatgpt.site/) · [Download the ZIP](https://github.com/mrmagic07/cheme-fieldbook/archive/refs/heads/main.zip) · [Fillable PDF](docs/ChemE-Fieldbook-Storage-Challenge.pdf) · [Instructor key](docs/classroom.md) · [Changes in v0.2.0](docs/v0.2.0.md) · [Give feedback](https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md)
+[**Open the calculators**](https://cheme-fieldbook.ruddycourt32.chatgpt.site/) · [Download the ZIP](https://github.com/mrmagic07/cheme-fieldbook/archive/refs/heads/main.zip) · [Fillable PDF](docs/ChemE-Fieldbook-Storage-Challenge.pdf) · [Instructor key](docs/classroom.md) · [Changes in v0.3.0](docs/v0.3.0.md) · [Give feedback](https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md)
 
-Four chemical engineering calculators and eight numerical problems for students and instructors. Check your answer against a worked solution, change the inputs and export a CSV. Use the same equations in a Node.js script for a reproducible study.
+Four chemical engineering calculators, four prediction questions and eight numerical problems for students and instructors. Check your answer against a worked solution, change the inputs and export a CSV. Use the same equations in a Node.js script for a reproducible study.
 
-## Try it in two minutes
+## [Try the three-minute challenge](https://cheme-fieldbook.ruddycourt32.chatgpt.site/#challenge)
+
+Double the inside diameter of a pipe at fixed volume flow. Both flows are laminar. Does the pressure drop halve, fall to a quarter or change by a different factor?
+
+Choose an answer to see the calculation. The next three questions cover thermal storage, heat transfer and separation. Each example links to a calculator through its worked problem. Share the challenge link with a study partner to compare reasoning. Your score stays in your tab.
+
+**Have a suggestion?** Use **Write a note** to copy a comment back to the person who shared the link, even without a GitHub account. Nothing is sent by the workbook. To reach the project directly, [open a public issue](https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md).
+
+## Try a numerical problem
 
 1. [Try the 72-hour storage problem](https://cheme-fieldbook.ruddycourt32.chatgpt.site/#practice/charge-time). A store delivers heat for 72 hours at 90% discharge efficiency. Can it recharge in 72 hours at the same power?
 2. Enter your answer in hours and choose **Check answer**. Use the hint if you get stuck.

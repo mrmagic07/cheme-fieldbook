@@ -6,6 +6,8 @@ A 15-minute activity for a chemical engineering class or study group. Use a calc
 
 **Learning goal** — Distinguish useful heat, stored heat and charging power. Check a calculation using a second balance.
 
+For a shorter warm-up, share [Four predictions](https://cheme-fieldbook.ruddycourt32.chatgpt.site/#challenge). Let students vote individually, then ask pairs to explain which quantity stayed fixed in the pipe problem. The second question uses the same thermal store as this worksheet. The workbook keeps the score in the current tab.
+
 ## Predict first · 3 minutes
 
 A process needs 720 kW of useful heat for 72 hours. A thermal store has 90% discharge efficiency. Charging adds 720 kW to the store with no charging or standby losses.

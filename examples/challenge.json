@@ -1,0 +1,38 @@
+[
+  {
+    "source":"viscous-flow", "title":"A wider pipe",
+    "question":"Double a straight pipe’s diameter at the same volume flow rate. The liquid and pipe length are unchanged. Flow stays fully developed and laminar. What happens to the pressure drop?",
+    "change":{"diameterMm":100}, "from":"50 mm", "to":"100 mm", "variable":"Inside diameter",
+    "key":"lossKPa", "quantity":"Pressure drop", "unit":"kPa", "values":[10.24,0.64],
+    "options":["It halves","It falls to a quarter","It falls to one sixteenth","It stays the same"], "correct":2,
+    "why":"At fixed volume flow, doubling diameter gives four times the area, so velocity falls to a quarter. Laminar pressure drop is proportional to velocity divided by diameter squared. That gives ¼ × ¼ = 1/16.",
+    "experiment":"In the pipe calculator, double the diameter from 50 to 100 mm. Watch the Reynolds number fall from 1,000 to 500."
+  },
+  {
+    "source":"charge-time", "title":"A more efficient store",
+    "question":"A store supplies 720 kW for 72 hours. Discharge efficiency improves from 90% to 100%. The storage material and temperature range stay the same. By what percentage does the required mass fall, relative to the original mass?",
+    "change":{"efficiencyPct":100}, "from":"90%", "to":"100%", "variable":"Discharge efficiency",
+    "key":"massT", "quantity":"Storage mass", "unit":"t", "values":[921.6,829.44],
+    "options":["9%","10%","11.11%","The mass stays the same"], "correct":1,
+    "why":"For the same useful heat, mass is inversely proportional to efficiency. New mass divided by old mass is 0.90 / 1.00 = 0.90. The reduction is 10%. The 11.11% figure uses the smaller mass as its baseline.",
+    "experiment":"In thermal storage, change discharge efficiency to 100%. Useful heat stays at 51.84 MWh while the required inventory falls."
+  },
+  {
+    "source":"equal-approaches", "title":"A smaller exchanger",
+    "question":"An ideal counterflow exchanger transfers 720 kW with a log mean temperature difference of 60 K. A redesign doubles the overall heat transfer coefficient U. Duty and end temperatures stay fixed. How much surface area is now required?",
+    "change":{"uWm2K":1200}, "from":"600", "to":"1,200", "variable":"U in W/(m²·K)",
+    "key":"areaM2", "quantity":"Required area", "unit":"m²", "values":[20,10],
+    "options":["40 m²","20 m²","5 m²","10 m²"], "correct":3,
+    "why":"Area equals duty divided by U and the log mean temperature difference. Convert kW to watts first. The new area is 720,000 / (1,200 × 60) = 10 m². Doubling U halves the area.",
+    "experiment":"In the exchanger, change Overall U to 1,200. The heat duty stays fixed because the stream flows and temperatures still set the same balance."
+  },
+  {
+    "source":"recovery", "title":"Purity versus recovery",
+    "question":"A feed of 100 kmol/h contains 45 mol% light component. Distillate purity rises from 85 to 95 mol% light. The bottoms still contain 5 mol% light. What happens to the percentage of the feed’s light component recovered overhead?",
+    "change":{"xD":0.95}, "from":"85 mol%", "to":"95 mol%", "variable":"Distillate purity",
+    "key":"recoveryPct", "quantity":"Light recovery", "unit":"%", "values":[94.44,93.83],
+    "options":["It decreases","It increases","It stays the same","It becomes exactly 95%"], "correct":0,
+    "why":"The distillate rate falls from 50 to 44.44 kmol/h. Light component overhead falls from 42.5 to about 42.22 kmol/h out of 45 in the feed. The purer overhead stream recovers a smaller fraction of the feed’s light component.",
+    "experiment":"In distillation, change xD from 0.85 to 0.95. Compare the distillate flow rate as well as the recovery."
+  }
+]

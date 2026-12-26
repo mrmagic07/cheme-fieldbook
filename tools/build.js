@@ -9,6 +9,8 @@ const parts = {
   MODELS:read('lib/models.js'),
   EXAMPLES:JSON.stringify(JSON.parse(read('examples/cases.json'))),
   PRACTICE:JSON.stringify(JSON.parse(read('examples/practice.json'))).replaceAll('<', '\\u003c'),
+  QUESTIONS:JSON.stringify(JSON.parse(read('examples/challenge.json'))).replaceAll('<', '\\u003c'),
+  CHALLENGE:read('workbook/challenge.js'),
   VERSION:JSON.parse(read('package.json')).version,
   CLIENT:read('workbook/client.js')
 };

@@ -26,7 +26,7 @@ copyButton.addEventListener('click',async()=>{
 });
 window.addEventListener('hashchange',()=>{
   clearShare();
-  const focus = el('practice').hidden ? el('title') : el('problem-title');
+  const focus = !el('challenge').hidden ? el('quiz-heading') : el('practice').hidden ? el('title') : el('problem-title');
   focus.tabIndex = -1;
   focus.focus({preventScroll:true});
 });

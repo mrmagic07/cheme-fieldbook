@@ -167,7 +167,7 @@ a.source{color:#e6f1ef;font-size:.92rem}
 .practice-actions{border-top:1px solid var(--line);padding-top:1.2rem}
 .fine{margin-top:.62rem}
 .feedback{margin-top:1.25rem;padding:1.2rem 1.5rem;border-radius:14px;background:#e5efee}
-.feedback .tools{gap:1.25rem;font-size:.92rem}
+.feedback .tools{flex-shrink:1;max-width:100%;gap:1.25rem;font-size:.92rem}
 .feedback>div:first-child{flex:1;min-width:min(100%,300px)}
 @media(max-width:955px){
   .heading{align-items:flex-start;flex-direction:column}
@@ -185,7 +185,72 @@ a.source{color:#e6f1ef;font-size:.92rem}
   .feedback{padding:1rem}
   #prompt{font-size:1rem}
 }
-@media print{.tools,.feedback,.practice-toolbar,.practice-actions,.problems,.fine,#answer-form button{display:none}.practice-grid{display:block}}</style>
+@media print{.tools,.feedback,.practice-toolbar,.practice-actions,.problems,.fine,#answer-form button{display:none}.practice-grid{display:block}}
+/* Four predictions */
+.quiz-head,.quiz-step,.change-pair,#quiz-topics li{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.quiz-head{padding:1.65rem 0 1.1rem}
+.quiz-head p,#quiz-review p,.quiz-card>p{color:var(--muted);margin-top:.35rem}
+.quiz-head h1,.quiz-card h2{outline:none}
+#quiz-copy-status:not(:empty){margin:0 0 1rem;overflow-wrap:anywhere}
+.quiz-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:1.25rem;align-items:start}
+.quiz-card,#quiz-side{padding:clamp(1rem,2.6vw,2rem)}
+.quiz-step{color:var(--teal);font-weight:670;font-size:.92rem}
+#quiz-meter{display:flex;gap:5px;margin:.7rem 0 1.3rem}
+#quiz-meter span{height:5px;flex:1;background:#e2ebea;border-radius:5px}
+#quiz-meter span.filled{background:var(--teal)}
+.quiz-card h2{font-size:clamp(1.45rem,2.65vw,1.9rem);line-height:1.2;letter-spacing:-.035em}
+#quiz-prompt{line-height:1.62;color:var(--ink);font-size:1.05rem;margin-top:.65rem}
+.change-pair{background:#eef6f5;justify-content:flex-start;padding:.8rem 1.1rem;margin:1.2rem 0;gap:.45rem .85rem;border-radius:9px;color:#11564d}
+#quiz-variable{margin-right:auto;font-size:.95rem}
+.change-pair strong{font-size:1.13rem}
+#quiz-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+#quiz-choices button{border:1px solid #bacdcb;justify-content:flex-start;text-align:left;line-height:1.35;font-size:1rem;padding:.85rem;gap:.7rem}
+#quiz-choices button span{display:grid;place-items:center;flex-shrink:0;width:1.8rem;height:1.8rem;border-radius:7px;background:var(--soft);font-size:.9rem}
+#quiz-choices button:enabled:hover{background:#eef9f7;border-color:var(--teal)}
+#quiz-choices button:disabled{opacity:1;color:#54696a}
+#quiz-choices .right:disabled,#quiz-reveal.right:not(:empty){background:#e1f5eb;border-color:var(--teal);color:#005548}
+#quiz-choices .wrong:disabled{background:#fff4e1;border-color:#ca7b22;color:#803e00}
+#quiz-reveal:not(:empty){background:#fff4e1;color:#623718;border-radius:10px;padding:1rem;margin:1.1rem 0 .8rem}
+#quiz-reveal p{margin:.5rem 0}
+#quiz-next{margin-left:auto;min-width:10rem}
+#quiz-side{background:#103f3c;color:white}
+#quiz-side p{font-size:.94rem;color:#d6e8e4;margin-top:.9rem}
+#quiz-topics{list-style:none;padding:0}
+#quiz-topics li{border-bottom:1px solid #ffffff33;padding:.74rem 0}
+#quiz-topics li span{font-size:.88rem}
+#quiz-topics li[aria-current]{color:var(--lime);font-weight:680}
+#quiz-review>div{padding:1rem 0;border-top:1px solid var(--line)}
+#quiz-review{margin-top:1.3rem}
+#quiz-review p{font-size:.94rem}
+#quiz-review p:first-of-type{font-weight:600;color:var(--ink)}
+#feedback-form{width:100%;border-top:1px solid #c2d9d6;padding-top:1rem}
+#feedback-form label{font-size:1rem;font-weight:640}
+#feedback-form textarea{display:block;width:100%;font:inherit;font-size:1rem;border:1px solid #91adaa;border-radius:8px;resize:vertical;padding:.8rem;min-height:5rem;margin:.45rem 0 .8rem;color:var(--ink)}
+#feedback-form textarea:focus{outline:2px solid var(--teal)}
+#feedback-info,#feedback-status:not(:empty),#fallback-label{margin-top:.45rem}
+#feedback-topic{margin-top:.8rem;font-weight:660;color:var(--teal)}
+.heading .tools{flex-shrink:1;gap:.62rem}
+#start-quiz{background:#103f3c;color:#c9fa94}
+#start-quiz:hover{background:#005d53}
+@media(max-width:1170px){.heading{flex-direction:column;align-items:flex-start}}
+@media(max-width:850px){.quiz-grid{grid-template-columns:1fr}#quiz-side{display:none}}
+@media(max-width:600px){
+  .quiz-head{padding:1rem 0;gap:.55rem}
+  .quiz-head p{font-size:.9rem}
+  #quiz-choices{grid-template-columns:1fr;gap:.5rem}
+  #quiz-choices button{padding:.57rem .8rem}
+  #quiz-variable{width:100%}
+  #quiz-next{width:100%}
+  .heading .tools{margin-top:.1rem;gap:.55rem}
+  .feedback .tools{gap:.9rem 1.2rem}
+  .feedback>.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:1rem .45rem}
+  .feedback>.tools button{grid-column:1/-1}
+  .feedback>.tools a{text-align:center;font-size:.89rem}
+  #quiz-prompt{font-size:1rem;line-height:1.5}
+  #quiz-copy-status:empty{margin:0}
+  .change-pair{padding:.6rem .8rem;margin:.85rem 0}
+}
+@media print{#quiz-side,#quiz-next,#copy-quiz{display:none}.quiz-grid{display:block}}</style>
 </head>
 <body>
 <header>
@@ -197,6 +262,40 @@ a.source{color:#e6f1ef;font-size:.92rem}
 </header>
 <div class="tabs"><nav class="wrap" aria-label="Calculators" id="tabs"></nav></div>
 <main class="wrap">
+  <section id="challenge" hidden aria-labelledby="quiz-heading">
+    <div class="quiz-head">
+      <div><h1 tabindex="-1" id="quiz-heading">Four predictions</h1>
+        <p>About three minutes · Choose an answer to see the calculation.</p></div>
+      <button class="outline" id="copy-quiz">Copy challenge link</button>
+    </div>
+    <p id="quiz-copy-status" class="fine" role="status"></p>
+    <div class="quiz-grid">
+      <article class="panel quiz-card" id="quiz-card">
+        <div class="quiz-step"><span id="quiz-topic"></span><span id="quiz-count"></span></div>
+        <div id="quiz-meter" aria-hidden="true"></div>
+        <h2 id="quiz-title" tabindex="-1"></h2>
+        <p id="quiz-prompt"></p>
+        <div class="change-pair"><span id="quiz-variable"></span><strong id="quiz-from"></strong><span aria-label="changes to">→</span><strong id="quiz-to"></strong></div>
+        <div id="quiz-choices" role="group" aria-labelledby="quiz-prompt"></div>
+        <div id="quiz-reveal" role="status"></div>
+        <button class="primary" id="quiz-next" hidden>Next question</button>
+      </article>
+      <article class="panel quiz-card" id="quiz-finish" hidden>
+        <div class="quiz-step">Challenge complete</div>
+        <h2 id="quiz-score" tabindex="-1"></h2>
+        <p>Open a worked example, then choose “Load in calculator” to try each change.</p>
+        <div id="quiz-review"></div>
+        <div class="tools"><button id="quiz-feedback" class="primary">Write feedback</button>
+          <button id="quiz-again" class="outline">Try again</button></div>
+      </article>
+      <aside id="quiz-side" class="panel">
+        <h2>Prediction record</h2>
+        <ol id="quiz-topics"></ol>
+        <p>Choose one answer per question to reveal the balance. You can switch to a calculator and return to the challenge in this tab.</p>
+        <p>Reloading clears your score. The link shares only the questions.</p>
+      </aside>
+    </div>
+  </section>
   <section id="practice" hidden aria-labelledby="problem-title">
     <div class="practice-toolbar">
       <button class="outline" id="exit-practice">Back to calculator</button>
@@ -232,7 +331,8 @@ a.source{color:#e6f1ef;font-size:.92rem}
   <div id="calculator">
   <div class="heading"><div><h1 id="title"></h1><p id="intro"></p></div>
   <div class="tools">
-  <button class="primary" id="start-practice">Practice problems</button>
+  <button class="primary" id="start-quiz">3-minute challenge</button>
+  <button class="outline" id="start-practice">Practice problems</button>
   <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>Reset example</button></div></div>
   <noscript>Open this file with JavaScript enabled to use the calculators.</noscript>
   <div class="workspace">
@@ -249,13 +349,23 @@ a.source{color:#e6f1ef;font-size:.92rem}
   <details id="details" class="panel"><summary>Equations &amp; assumptions</summary><div id="method"></div></details>
   </div>
   <div class="feedback">
-    <div><strong>Checked a result independently?</strong><p>Share your experience or flag a discrepancy. GitHub issues are public. Your inputs stay in this browser.</p></div>
+    <div><strong>What would make this easier to use?</strong><p>Copy a note to send back to whoever shared Fieldbook. You can also open a public issue on GitHub.</p></div>
     <div class="tools">
-      <a href="https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md" target="_blank" rel="noopener noreferrer">Give feedback</a>
+      <button class="outline" id="feedback-toggle" aria-controls="feedback-form" aria-expanded="false">Write a note</button>
+      <a href="https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md" target="_blank" rel="noopener noreferrer">GitHub feedback</a>
       <a href="https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=calculation.md" target="_blank" rel="noopener noreferrer">Report an error</a>
     </div>
+    <div id="feedback-form" hidden>
+      <label for="feedback-text">Which step helped or confused you? What would you change?</label>
+      <p id="feedback-info">Leave out names and private data. Only the version, topic and your note are copied. Nothing is sent automatically.</p>
+      <p id="feedback-topic"></p>
+      <textarea id="feedback-text" aria-describedby="feedback-info feedback-topic" rows="3" maxlength="700" placeholder="For example, which step would you explain differently?"></textarea>
+      <div class="tools"><button class="primary" id="copy-feedback" disabled>Copy note</button><button class="outline" id="clear-feedback">Clear</button></div>
+      <p id="feedback-status" role="status"></p>
+      <label hidden id="fallback-label">Select and copy this text<textarea id="fallback-note" rows="4" readonly></textarea></label>
+    </div>
   </div>
-  <footer>Educational estimates only. Verify properties and assumptions before using a result.<span>v0.2.0</span></footer>
+  <footer>Educational estimates only. Verify properties and assumptions before using a result.<span>v0.3.0</span></footer>
 </main>
 <script>// One numerical core for the offline workbook, Node.js API and command line.
 (function (root, factory) {
@@ -397,7 +507,7 @@ a.source{color:#e6f1ef;font-size:.92rem}
   }
   return Object.freeze({exchanger, storage, pipe, distillation});
 });</script>
-<script>const examples = [{"model":"exchanger","input":{"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":4,"coldCp":4,"uWm2K":600}},{"model":"storage","input":{"loadKW":720,"hours":72,"efficiencyPct":90,"cp":1.5,"densityKgM3":1800,"hotC":425,"coldC":275}},{"model":"pipe","input":{"flowM3H":18,"diameterMm":65,"lengthM":100,"densityKgM3":998,"viscosityMPas":1,"roughnessMm":0.045}},{"model":"distillation","input":{"feedKmolH":100,"zF":0.4,"xD":0.95,"xB":0.05}}]; const problems = [{"id":"equal-approaches","model":"exchanger","title":"Equal terminal differences","question":"A hot stream cools from 150 to 90 °C in a counterflow exchanger. The cold stream enters at 30 °C. Both streams flow at 3 kg/s and have a specific heat of 4 kJ/(kg·K). With U = 600 W/(m²·K), what area is needed?","input":{"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":3,"coldCp":4,"uWm2K":600},"key":"areaM2","answer":20,"unit":"m²","hint":"Equal terminal differences have a log mean equal to either difference.","steps":["The duty is 3 × 4 × (150 − 90) = 720 kW.","The cold outlet reaches 30 + 720 / (3 × 4) = 90 °C. Both end differences are 60 K.","Use the equal-difference limit. Area = 720,000 / (600 × 60) = 20 m²."]},{"id":"cold-outlet","model":"exchanger","title":"When the cold outlet is hotter","question":"A hot stream at 3 kg/s cools from 150 to 90 °C. A cold stream at 2 kg/s enters the opposite end at 30 °C. Both specific heats are 4 kJ/(kg·K). For ideal counterflow, find the cold outlet temperature.","input":{"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":2,"coldCp":4,"uWm2K":600},"key":"coldOutC","answer":120,"unit":"°C","hint":"Apply the heat balance first. Compare streams at the same end of the exchanger.","steps":["The hot stream gives up 3 × 4 × 60 = 720 kW.","The cold stream warms by 720 / (2 × 4) = 90 K. Its outlet is 120 °C.","Both end differences are positive at 30 K and 60 K. The two outlets lie at opposite ends."]},{"id":"charge-time","model":"storage","title":"Charging a 72-hour store","question":"A thermal store supplies 720 kW for 72 hours at 90% discharge efficiency. An ideal charger adds heat at 720 kW with no standby losses. How many hours does a full charge take?","input":{"loadKW":720,"hours":72,"efficiencyPct":90,"cp":1.5,"densityKgM3":1800,"hotC":425,"coldC":275},"key":"chargeHours","answer":80,"unit":"h","hint":"The stored heat must exceed the energy delivered. Divide useful energy by the discharge efficiency.","steps":["The load needs 720 × 72 = 51,840 kWh of useful heat.","The store must contain 51,840 / 0.90 = 57,600 kWh.","At 720 kW, charging takes 57,600 / 720 = 80 h. The calculator shows the stored heat as 57.6 MWh."]},{"id":"inventory","model":"storage","title":"How much storage medium?","question":"A store must deliver 500 kW for 6 hours at 80% discharge efficiency. The medium cycles between 300 and 450 °C with a constant specific heat of 1.5 kJ/(kg·K). Find the active mass in tonnes.","input":{"loadKW":500,"hours":6,"efficiencyPct":80,"cp":1.5,"densityKgM3":1800,"hotC":450,"coldC":300},"key":"massT","answer":60,"unit":"t","hint":"Convert kWh to kJ, then divide by the energy stored per kilogram.","steps":["The initial energy is 500 × 6 / 0.8 = 3,750 kWh = 13,500,000 kJ.","Each kilogram stores 1.5 × 150 = 225 kJ.","Divide to obtain 60,000 kg, or 60 t. This excludes any unusable heel in each tank."]},{"id":"viscous-flow","model":"pipe","title":"Pressure drop in a viscous liquid","question":"A liquid of density 1,000 kg/m³ and viscosity 20 mPa·s flows at 0.4 m/s through a 100 m long round pipe of inside diameter 50 mm. Find the frictional pressure drop for fully developed flow.","input":{"flowM3H":2.827433388230814,"diameterMm":50,"lengthM":100,"densityKgM3":1000,"viscosityMPas":20,"roughnessMm":0},"key":"lossKPa","answer":10.24,"unit":"kPa","hint":"Convert viscosity to Pa·s and diameter to metres before finding Re.","steps":["Re = 1,000 × 0.4 × 0.05 / 0.020 = 1,000. The flow is laminar.","Use ΔP = 32 μ L v / D² = 32 × 0.020 × 100 × 0.4 / 0.05².","The drop is 10,240 Pa = 10.24 kPa. The calculator uses the equivalent flow of 2.82743 m³/h."]},{"id":"hydraulic-power","model":"pipe","title":"Power lost to pipe friction","question":"A flow of 18 m³/h experiences a pressure drop of 36.84 kPa. How much hydraulic power is dissipated in the pipe? Ignore motor and pump losses.","input":{"flowM3H":18,"diameterMm":65,"lengthM":100,"densityKgM3":998,"viscosityMPas":1,"roughnessMm":0.045},"key":"hydraulicW","answer":184.2,"unit":"W","hint":"Power in watts is pressure in pascals multiplied by volume flow in m³/s.","steps":["The flow rate is 18 / 3,600 = 0.005 m³/s.","The pressure drop is 36.84 × 1,000 = 36,840 Pa.","Hydraulic power is 36,840 × 0.005 = 184.2 W. The calculator reproduces the rounded drop from a sample pipe."]},{"id":"overhead","model":"distillation","title":"Splitting a binary feed","question":"A column takes 120 kmol/h of feed containing 35 mol% light component. Distillate and bottoms contain 95 mol% and 5 mol% light component, respectively. What is the distillate flow?","input":{"feedKmolH":120,"zF":0.35,"xD":0.95,"xB":0.05},"key":"distillateKmolH","answer":40,"unit":"kmol/h","hint":"Eliminate the bottoms flow using B = F − D.","steps":["The light component entering is 120 × 0.35 = 42 kmol/h.","The light balance gives 42 = 0.95 D + 0.05 (120 − D).","Solving gives D = 40 kmol/h. The product streams contain 38 + 4 = 42 kmol/h of light component."]},{"id":"recovery","model":"distillation","title":"Purity and recovery","question":"A 100 kmol/h feed contains 45 mol% light component. The overhead product is 85 mol% light and the bottoms are 5 mol% light. What percentage of the incoming light component leaves overhead?","input":{"feedKmolH":100,"zF":0.45,"xD":0.85,"xB":0.05},"key":"recoveryPct","answer":94.44,"unit":"%","hint":"First calculate the overhead flow, then divide the light flow overhead by the light flow in the feed.","steps":["D = 100 (0.45 − 0.05) / (0.85 − 0.05) = 50 kmol/h.","The overhead contains 50 × 0.85 = 42.5 kmol/h of light component.","Recovery = 100 × 42.5 / 45 ≈ 94.44%. The 85% value describes product purity."]}];</script>
+<script>const examples = [{"model":"exchanger","input":{"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":4,"coldCp":4,"uWm2K":600}},{"model":"storage","input":{"loadKW":720,"hours":72,"efficiencyPct":90,"cp":1.5,"densityKgM3":1800,"hotC":425,"coldC":275}},{"model":"pipe","input":{"flowM3H":18,"diameterMm":65,"lengthM":100,"densityKgM3":998,"viscosityMPas":1,"roughnessMm":0.045}},{"model":"distillation","input":{"feedKmolH":100,"zF":0.4,"xD":0.95,"xB":0.05}}]; const problems = [{"id":"equal-approaches","model":"exchanger","title":"Equal terminal differences","question":"A hot stream cools from 150 to 90 °C in a counterflow exchanger. The cold stream enters at 30 °C. Both streams flow at 3 kg/s and have a specific heat of 4 kJ/(kg·K). With U = 600 W/(m²·K), what area is needed?","input":{"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":3,"coldCp":4,"uWm2K":600},"key":"areaM2","answer":20,"unit":"m²","hint":"Equal terminal differences have a log mean equal to either difference.","steps":["The duty is 3 × 4 × (150 − 90) = 720 kW.","The cold outlet reaches 30 + 720 / (3 × 4) = 90 °C. Both end differences are 60 K.","Use the equal-difference limit. Area = 720,000 / (600 × 60) = 20 m²."]},{"id":"cold-outlet","model":"exchanger","title":"When the cold outlet is hotter","question":"A hot stream at 3 kg/s cools from 150 to 90 °C. A cold stream at 2 kg/s enters the opposite end at 30 °C. Both specific heats are 4 kJ/(kg·K). For ideal counterflow, find the cold outlet temperature.","input":{"hotInC":150,"hotOutC":90,"coldInC":30,"hotKgS":3,"hotCp":4,"coldKgS":2,"coldCp":4,"uWm2K":600},"key":"coldOutC","answer":120,"unit":"°C","hint":"Apply the heat balance first. Compare streams at the same end of the exchanger.","steps":["The hot stream gives up 3 × 4 × 60 = 720 kW.","The cold stream warms by 720 / (2 × 4) = 90 K. Its outlet is 120 °C.","Both end differences are positive at 30 K and 60 K. The two outlets lie at opposite ends."]},{"id":"charge-time","model":"storage","title":"Charging a 72-hour store","question":"A thermal store supplies 720 kW for 72 hours at 90% discharge efficiency. An ideal charger adds heat at 720 kW with no standby losses. How many hours does a full charge take?","input":{"loadKW":720,"hours":72,"efficiencyPct":90,"cp":1.5,"densityKgM3":1800,"hotC":425,"coldC":275},"key":"chargeHours","answer":80,"unit":"h","hint":"The stored heat must exceed the energy delivered. Divide useful energy by the discharge efficiency.","steps":["The load needs 720 × 72 = 51,840 kWh of useful heat.","The store must contain 51,840 / 0.90 = 57,600 kWh.","At 720 kW, charging takes 57,600 / 720 = 80 h. The calculator shows the stored heat as 57.6 MWh."]},{"id":"inventory","model":"storage","title":"How much storage medium?","question":"A store must deliver 500 kW for 6 hours at 80% discharge efficiency. The medium cycles between 300 and 450 °C with a constant specific heat of 1.5 kJ/(kg·K). Find the active mass in tonnes.","input":{"loadKW":500,"hours":6,"efficiencyPct":80,"cp":1.5,"densityKgM3":1800,"hotC":450,"coldC":300},"key":"massT","answer":60,"unit":"t","hint":"Convert kWh to kJ, then divide by the energy stored per kilogram.","steps":["The initial energy is 500 × 6 / 0.8 = 3,750 kWh = 13,500,000 kJ.","Each kilogram stores 1.5 × 150 = 225 kJ.","Divide to obtain 60,000 kg, or 60 t. This excludes any unusable heel in each tank."]},{"id":"viscous-flow","model":"pipe","title":"Pressure drop in a viscous liquid","question":"A liquid of density 1,000 kg/m³ and viscosity 20 mPa·s flows at 0.4 m/s through a 100 m long round pipe of inside diameter 50 mm. Find the frictional pressure drop for fully developed flow.","input":{"flowM3H":2.827433388230814,"diameterMm":50,"lengthM":100,"densityKgM3":1000,"viscosityMPas":20,"roughnessMm":0},"key":"lossKPa","answer":10.24,"unit":"kPa","hint":"Convert viscosity to Pa·s and diameter to metres before finding Re.","steps":["Re = 1,000 × 0.4 × 0.05 / 0.020 = 1,000. The flow is laminar.","Use ΔP = 32 μ L v / D² = 32 × 0.020 × 100 × 0.4 / 0.05².","The drop is 10,240 Pa = 10.24 kPa. The calculator uses the equivalent flow of 2.82743 m³/h."]},{"id":"hydraulic-power","model":"pipe","title":"Power lost to pipe friction","question":"A flow of 18 m³/h experiences a pressure drop of 36.84 kPa. How much hydraulic power is dissipated in the pipe? Ignore motor and pump losses.","input":{"flowM3H":18,"diameterMm":65,"lengthM":100,"densityKgM3":998,"viscosityMPas":1,"roughnessMm":0.045},"key":"hydraulicW","answer":184.2,"unit":"W","hint":"Power in watts is pressure in pascals multiplied by volume flow in m³/s.","steps":["The flow rate is 18 / 3,600 = 0.005 m³/s.","The pressure drop is 36.84 × 1,000 = 36,840 Pa.","Hydraulic power is 36,840 × 0.005 = 184.2 W. The calculator reproduces the rounded drop from a sample pipe."]},{"id":"overhead","model":"distillation","title":"Splitting a binary feed","question":"A column takes 120 kmol/h of feed containing 35 mol% light component. Distillate and bottoms contain 95 mol% and 5 mol% light component, respectively. What is the distillate flow?","input":{"feedKmolH":120,"zF":0.35,"xD":0.95,"xB":0.05},"key":"distillateKmolH","answer":40,"unit":"kmol/h","hint":"Eliminate the bottoms flow using B = F − D.","steps":["The light component entering is 120 × 0.35 = 42 kmol/h.","The light balance gives 42 = 0.95 D + 0.05 (120 − D).","Solving gives D = 40 kmol/h. The product streams contain 38 + 4 = 42 kmol/h of light component."]},{"id":"recovery","model":"distillation","title":"Purity and recovery","question":"A 100 kmol/h feed contains 45 mol% light component. The overhead product is 85 mol% light and the bottoms are 5 mol% light. What percentage of the incoming light component leaves overhead?","input":{"feedKmolH":100,"zF":0.45,"xD":0.85,"xB":0.05},"key":"recoveryPct","answer":94.44,"unit":"%","hint":"First calculate the overhead flow, then divide the light flow overhead by the light flow in the feed.","steps":["D = 100 (0.45 − 0.05) / (0.85 − 0.05) = 50 kmol/h.","The overhead contains 50 × 0.85 = 42.5 kmol/h of light component.","Recovery = 100 × 42.5 / 45 ≈ 94.44%. The 85% value describes product purity."]}]; const questions = [{"source":"viscous-flow","title":"A wider pipe","question":"Double a straight pipe’s diameter at the same volume flow rate. The liquid and pipe length are unchanged. Flow stays fully developed and laminar. What happens to the pressure drop?","change":{"diameterMm":100},"from":"50 mm","to":"100 mm","variable":"Inside diameter","key":"lossKPa","quantity":"Pressure drop","unit":"kPa","values":[10.24,0.64],"options":["It halves","It falls to a quarter","It falls to one sixteenth","It stays the same"],"correct":2,"why":"At fixed volume flow, doubling diameter gives four times the area, so velocity falls to a quarter. Laminar pressure drop is proportional to velocity divided by diameter squared. That gives ¼ × ¼ = 1/16.","experiment":"In the pipe calculator, double the diameter from 50 to 100 mm. Watch the Reynolds number fall from 1,000 to 500."},{"source":"charge-time","title":"A more efficient store","question":"A store supplies 720 kW for 72 hours. Discharge efficiency improves from 90% to 100%. The storage material and temperature range stay the same. By what percentage does the required mass fall, relative to the original mass?","change":{"efficiencyPct":100},"from":"90%","to":"100%","variable":"Discharge efficiency","key":"massT","quantity":"Storage mass","unit":"t","values":[921.6,829.44],"options":["9%","10%","11.11%","The mass stays the same"],"correct":1,"why":"For the same useful heat, mass is inversely proportional to efficiency. New mass divided by old mass is 0.90 / 1.00 = 0.90. The reduction is 10%. The 11.11% figure uses the smaller mass as its baseline.","experiment":"In thermal storage, change discharge efficiency to 100%. Useful heat stays at 51.84 MWh while the required inventory falls."},{"source":"equal-approaches","title":"A smaller exchanger","question":"An ideal counterflow exchanger transfers 720 kW with a log mean temperature difference of 60 K. A redesign doubles the overall heat transfer coefficient U. Duty and end temperatures stay fixed. How much surface area is now required?","change":{"uWm2K":1200},"from":"600","to":"1,200","variable":"U in W/(m²·K)","key":"areaM2","quantity":"Required area","unit":"m²","values":[20,10],"options":["40 m²","20 m²","5 m²","10 m²"],"correct":3,"why":"Area equals duty divided by U and the log mean temperature difference. Convert kW to watts first. The new area is 720,000 / (1,200 × 60) = 10 m². Doubling U halves the area.","experiment":"In the exchanger, change Overall U to 1,200. The heat duty stays fixed because the stream flows and temperatures still set the same balance."},{"source":"recovery","title":"Purity versus recovery","question":"A feed of 100 kmol/h contains 45 mol% light component. Distillate purity rises from 85 to 95 mol% light. The bottoms still contain 5 mol% light. What happens to the percentage of the feed’s light component recovered overhead?","change":{"xD":0.95},"from":"85 mol%","to":"95 mol%","variable":"Distillate purity","key":"recoveryPct","quantity":"Light recovery","unit":"%","values":[94.44,93.83],"options":["It decreases","It increases","It stays the same","It becomes exactly 95%"],"correct":0,"why":"The distillate rate falls from 50 to 44.44 kmol/h. Light component overhead falls from 42.5 to about 42.22 kmol/h out of 45 in the feed. The purer overhead stream recovers a smaller fraction of the feed’s light component.","experiment":"In distillation, change xD from 0.85 to 0.95. Compare the distillate flow rate as well as the recovery."}];</script>
 <script>'use strict';
 const el = id => document.getElementById(id);
 const hot = '#c94d29', cold = '#116dc0', teal = '#00776e', muted = '#506569';
@@ -641,7 +751,14 @@ function showProblem(problem) {
 function route() {
   const hash = location.hash.slice(1);
   const item = problems.find(p => hash === 'practice/' + p.id);
-  if (item) showProblem(item);
+  el('challenge').hidden = hash !== 'challenge';
+  if (hash === 'challenge') {
+    el('practice').hidden = true;
+    el('calculator').hidden = true;
+    el('export').hidden = true;
+    for (const button of el('tabs').children) button.setAttribute('aria-pressed','false');
+    showChallenge();
+  } else if (item) showProblem(item);
   else {
     el('practice').hidden = true;
     el('calculator').hidden = false;
@@ -690,7 +807,165 @@ el('next-problem').addEventListener('click',()=>{
   const next = problems[(problems.indexOf(currentProblem)+1) % problems.length];
   navigate('practice/'+next.id);
 });
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',route);</script>
+<script>'use strict';
+const choiceHistory = [];
+let step = 0;
+const sourceProblem = q => problems.find(p => p.id === q.source);
+const questionName = q => screens[sourceProblem(q).model].name;
+const textElement = (tag, value) => {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  return node;
+};
+
+function showChallenge() {
+  const finished = step === questions.length;
+  el('quiz-card').hidden = finished;
+  el('quiz-finish').hidden = !finished;
+  const correct = questions.map((q,i) => choiceHistory[i] === q.correct);
+  el('quiz-topics').replaceChildren(...questions.map((q,i) => {
+    const row = textElement('li', questionName(q));
+    const status = i < choiceHistory.length ? (correct[i] ? 'Correct' : 'Review') :
+      (i === step ? 'Now' : '');
+    row.append(textElement('span',status));
+    if (i === step) row.setAttribute('aria-current','step');
+    return row;
+  }));
+  if (finished) {
+    el('quiz-score').textContent = correct.filter(Boolean).length + ' of ' + questions.length + ' correct';
+    el('quiz-review').replaceChildren(...questions.map((q,i) => {
+      const row = document.createElement('div');
+      const link = textElement('a',q.title);
+      link.href = '#practice/' + q.source;
+      row.append(link, textElement('p',(correct[i] ? 'Correct' : 'Review') + ' · ' + q.options[q.correct]),
+        textElement('p',q.experiment));
+      return row;
+    }));
+    return;
+  }
+  const q = questions[step];
+  const picked = choiceHistory[step];
+  const answered = picked !== undefined;
+  el('quiz-topic').textContent = questionName(q);
+  el('quiz-count').textContent = 'Question ' + (step + 1) + ' of ' + questions.length;
+  el('quiz-meter').replaceChildren(...questions.map((_,i) => {
+    const bar = document.createElement('span');
+    if (i <= step) bar.className = 'filled';
+    return bar;
+  }));
+  el('quiz-title').textContent = q.title;
+  el('quiz-prompt').textContent = q.question;
+  for (const key of ['variable','from','to']) el('quiz-' + key).textContent = q[key];
+  el('quiz-choices').replaceChildren(...q.options.map((label,i) => {
+    const button = document.createElement('button');
+    button.append(textElement('span','ABCD'[i]), document.createTextNode(label));
+    if (answered) {
+      button.disabled = true;
+      if (i === picked) {
+        button.firstChild.textContent = i === q.correct ? '✓' : '×';
+        button.setAttribute('aria-label',label + (correct[step] ? ', your answer, correct' : ', your answer, incorrect'));
+      }
+      if (i === q.correct) button.className = 'right';
+      if (i === picked && !correct[step]) button.className = 'wrong';
+    } else button.addEventListener('click', () => {
+      if (step !== choiceHistory.length) return;
+      choiceHistory.push(i);
+      showChallenge();
+      el('quiz-next').focus({preventScroll:true});
+      el('quiz-next').scrollIntoView({block:'nearest'});
+    });
+    return button;
+  }));
+  const reveal = el('quiz-reveal');
+  reveal.replaceChildren();
+  if (answered) {
+    reveal.classList.toggle('right',correct[step]);
+    reveal.append(textElement('strong', (correct[step] ? 'Correct' : 'Answer') + ' · ' + q.options[q.correct]),
+      textElement('p',q.why), textElement('b',q.quantity + ' · ' + q.values.map(v => v + (q.unit === '%' ? '' : ' ') + q.unit).join(' → ')));
+  }
+  el('quiz-next').hidden = !answered;
+  el('quiz-next').textContent = step + 1 === questions.length ? 'See results' : 'Next question';
+}
+function advanceQuiz(index) {
+  el('quiz-copy-status').textContent = '';
+  toggleNote(false);
+  step = index;
+  showChallenge();
+  const focus = step === questions.length ? 'quiz-score' : 'quiz-title';
+  el(focus).focus({preventScroll:true});
+  el('challenge').scrollIntoView({block:'start'});
+}
+el('quiz-next').addEventListener('click',() => {
+  if (step < choiceHistory.length) advanceQuiz(step + 1);
+});
+el('quiz-again').addEventListener('click',() => {
+  choiceHistory.length = 0;
+  advanceQuiz(0);
+});
+el('start-quiz').addEventListener('click',() => navigate('challenge'));
+el('copy-quiz').addEventListener('click',async() => {
+  const url = 'https://cheme-fieldbook.ruddycourt32.chatgpt.site/#challenge';
+  try {
+    await navigator.clipboard.writeText(url);
+    el('quiz-copy-status').textContent = 'Challenge link copied. Answers and scores stay here.';
+  } catch {
+    el('quiz-copy-status').replaceChildren(textElement('a',url));
+    el('quiz-copy-status').firstChild.href = url;
+  }
+});
+
+// Capture a label when the note is started. Never include fields, answers,
+// scores, arbitrary URL parameters or contact information from the page.
+function topicLabel() {
+  if (!el('challenge').hidden) return step === questions.length ?
+    'Four predictions' : 'Four predictions · ' + questions[step].title;
+  return el('practice').hidden ? screens[active].name : currentProblem.title;
+}
+function toggleNote(open) {
+  el('feedback-form').hidden = !open;
+  el('feedback-toggle').setAttribute('aria-expanded',String(open));
+  el('feedback-toggle').textContent = open ? 'Hide note' : 'Write a note';
+  if (!open) return;
+  if (!el('feedback-text').value.trim()) {
+    const version = document.querySelector('footer span').textContent;
+    el('feedback-topic').textContent = 'ChemE Fieldbook ' + version + ' · ' + topicLabel();
+  }
+  el('feedback-text').focus();
+}
+el('feedback-toggle').addEventListener('click',() => toggleNote(el('feedback-form').hidden));
+el('quiz-feedback').addEventListener('click',() => toggleNote(true));
+function resetCopy() {
+  el('feedback-status').textContent = '';
+  el('fallback-label').hidden = true;
+  el('fallback-note').value = '';
+  el('copy-feedback').disabled = !el('feedback-text').value.trim();
+}
+el('feedback-text').addEventListener('input',resetCopy);
+el('clear-feedback').addEventListener('click',()=>{
+  el('feedback-text').value = '';
+  resetCopy();
+  toggleNote(true);
+});
+el('copy-feedback').addEventListener('click',async()=>{
+  const note = el('feedback-text').value.trim();
+  if (!note) return;
+  const message = el('feedback-topic').textContent + '\n' + note;
+  try {
+    await navigator.clipboard.writeText(message);
+    if (el('feedback-text').value.trim() !== note) return;
+    el('feedback-status').textContent = 'Copied. Paste it into the chat where you received the link.';
+  } catch {
+    if (el('feedback-text').value.trim() !== note) return;
+    el('fallback-label').hidden = false;
+    el('fallback-note').value = message;
+    el('fallback-note').select();
+  }
+});
+window.addEventListener('hashchange',()=>{
+  el('quiz-copy-status').textContent = '';
+  toggleNote(false);
+});
 route();</script>
 </body>
 </html>

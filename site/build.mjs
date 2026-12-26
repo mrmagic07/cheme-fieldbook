@@ -22,10 +22,10 @@ const tweaks = src('site/hosted.css').toString('utf8');
 const controls = src('site/hosted.js').toString('utf8');
 let html = adapt(source,'</style>',tweaks+'</style>');
 html = adapt(html, '<title>ChemE Fieldbook · Process calculations</title>', `<title>ChemE Fieldbook | Chemical engineering calculators and practice</title>
-<meta name="description" content="Explore heat exchangers, thermal storage, pipe flow and distillation with four free calculators and eight worked problems. Download the workbook for offline use.">
+<meta name="description" content="Try a three-minute engineering challenge, four free calculators and eight worked problems. Download the workbook for offline use.">
 <meta name="theme-color" content="#0e3434">
 <meta property="og:title" content="ChemE Fieldbook">
-<meta property="og:description" content="Try four chemical engineering calculators and eight practice problems. Check your answer, explore the assumptions and change the inputs.">
+<meta property="og:description" content="Double a pipe’s diameter at fixed flow. How does pressure drop change? Make four predictions and check the calculations.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23b9f574'/%3E%3Cpath d='M9 12h22L9 28h22M9 20h22' stroke='%23103632' stroke-width='3' fill='none'/%3E%3C/svg%3E">`);
 html = adapt(html,'<div class="toplinks">',`<div class="toplinks">

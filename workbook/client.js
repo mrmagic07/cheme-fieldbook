@@ -241,7 +241,14 @@ function showProblem(problem) {
 function route() {
   const hash = location.hash.slice(1);
   const item = problems.find(p => hash === 'practice/' + p.id);
-  if (item) showProblem(item);
+  el('challenge').hidden = hash !== 'challenge';
+  if (hash === 'challenge') {
+    el('practice').hidden = true;
+    el('calculator').hidden = true;
+    el('export').hidden = true;
+    for (const button of el('tabs').children) button.setAttribute('aria-pressed','false');
+    showChallenge();
+  } else if (item) showProblem(item);
   else {
     el('practice').hidden = true;
     el('calculator').hidden = false;
@@ -291,4 +298,3 @@ el('next-problem').addEventListener('click',()=>{
   navigate('practice/'+next.id);
 });
 window.addEventListener('hashchange',route);
-route();

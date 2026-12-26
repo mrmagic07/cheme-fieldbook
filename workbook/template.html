@@ -18,6 +18,40 @@
 </header>
 <div class="tabs"><nav class="wrap" aria-label="Calculators" id="tabs"></nav></div>
 <main class="wrap">
+  <section id="challenge" hidden aria-labelledby="quiz-heading">
+    <div class="quiz-head">
+      <div><h1 tabindex="-1" id="quiz-heading">Four predictions</h1>
+        <p>About three minutes · Choose an answer to see the calculation.</p></div>
+      <button class="outline" id="copy-quiz">Copy challenge link</button>
+    </div>
+    <p id="quiz-copy-status" class="fine" role="status"></p>
+    <div class="quiz-grid">
+      <article class="panel quiz-card" id="quiz-card">
+        <div class="quiz-step"><span id="quiz-topic"></span><span id="quiz-count"></span></div>
+        <div id="quiz-meter" aria-hidden="true"></div>
+        <h2 id="quiz-title" tabindex="-1"></h2>
+        <p id="quiz-prompt"></p>
+        <div class="change-pair"><span id="quiz-variable"></span><strong id="quiz-from"></strong><span aria-label="changes to">→</span><strong id="quiz-to"></strong></div>
+        <div id="quiz-choices" role="group" aria-labelledby="quiz-prompt"></div>
+        <div id="quiz-reveal" role="status"></div>
+        <button class="primary" id="quiz-next" hidden>Next question</button>
+      </article>
+      <article class="panel quiz-card" id="quiz-finish" hidden>
+        <div class="quiz-step">Challenge complete</div>
+        <h2 id="quiz-score" tabindex="-1"></h2>
+        <p>Open a worked example, then choose “Load in calculator” to try each change.</p>
+        <div id="quiz-review"></div>
+        <div class="tools"><button id="quiz-feedback" class="primary">Write feedback</button>
+          <button id="quiz-again" class="outline">Try again</button></div>
+      </article>
+      <aside id="quiz-side" class="panel">
+        <h2>Prediction record</h2>
+        <ol id="quiz-topics"></ol>
+        <p>Choose one answer per question to reveal the balance. You can switch to a calculator and return to the challenge in this tab.</p>
+        <p>Reloading clears your score. The link shares only the questions.</p>
+      </aside>
+    </div>
+  </section>
   <section id="practice" hidden aria-labelledby="problem-title">
     <div class="practice-toolbar">
       <button class="outline" id="exit-practice">Back to calculator</button>
@@ -53,7 +87,8 @@
   <div id="calculator">
   <div class="heading"><div><h1 id="title"></h1><p id="intro"></p></div>
   <div class="tools">
-  <button class="primary" id="start-practice">Practice problems</button>
+  <button class="primary" id="start-quiz">3-minute challenge</button>
+  <button class="outline" id="start-practice">Practice problems</button>
   <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>Reset example</button></div></div>
   <noscript>Open this file with JavaScript enabled to use the calculators.</noscript>
   <div class="workspace">
@@ -70,16 +105,27 @@
   <details id="details" class="panel"><summary>Equations &amp; assumptions</summary><div id="method"></div></details>
   </div>
   <div class="feedback">
-    <div><strong>Checked a result independently?</strong><p>Share your experience or flag a discrepancy. GitHub issues are public. Your inputs stay in this browser.</p></div>
+    <div><strong>What would make this easier to use?</strong><p>Copy a note to send back to whoever shared Fieldbook. You can also open a public issue on GitHub.</p></div>
     <div class="tools">
-      <a href="https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md" target="_blank" rel="noopener noreferrer">Give feedback</a>
+      <button class="outline" id="feedback-toggle" aria-controls="feedback-form" aria-expanded="false">Write a note</button>
+      <a href="https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=feedback.md" target="_blank" rel="noopener noreferrer">GitHub feedback</a>
       <a href="https://github.com/mrmagic07/cheme-fieldbook/issues/new?template=calculation.md" target="_blank" rel="noopener noreferrer">Report an error</a>
+    </div>
+    <div id="feedback-form" hidden>
+      <label for="feedback-text">Which step helped or confused you? What would you change?</label>
+      <p id="feedback-info">Leave out names and private data. Only the version, topic and your note are copied. Nothing is sent automatically.</p>
+      <p id="feedback-topic"></p>
+      <textarea id="feedback-text" aria-describedby="feedback-info feedback-topic" rows="3" maxlength="700" placeholder="For example, which step would you explain differently?"></textarea>
+      <div class="tools"><button class="primary" id="copy-feedback" disabled>Copy note</button><button class="outline" id="clear-feedback">Clear</button></div>
+      <p id="feedback-status" role="status"></p>
+      <label hidden id="fallback-label">Select and copy this text<textarea id="fallback-note" rows="4" readonly></textarea></label>
     </div>
   </div>
   <footer>Educational estimates only. Verify properties and assumptions before using a result.<span>v{{VERSION}}</span></footer>
 </main>
 <script>{{MODELS}}</script>
-<script>const examples = {{EXAMPLES}}; const problems = {{PRACTICE}};</script>
+<script>const examples = {{EXAMPLES}}; const problems = {{PRACTICE}}; const questions = {{QUESTIONS}};</script>
 <script>{{CLIENT}}</script>
+<script>{{CHALLENGE}}</script>
 </body>
 </html>
