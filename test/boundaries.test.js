@@ -41,3 +41,26 @@ test('values physically adjacent to the exact thresholds retain their regime', (
   assert.equal(runAt(4000.000001, 50).regime, 'Turbulent');
   assert.throws(() => runAt(1e8 + 0.0001, 50), /model limit/);
 });
+
+const {distillation} = require('../lib/models');
+test('pure products give exact 100 percent recovery in the other stream', () => {
+  // No light component leaves in the bottoms, even at a dilute 1% feed.
+  const overhead = distillation({feedKmolH:100, zF:0.01, xD:0.09, xB:0});
+  assert.equal(overhead.recoveryPct, 100);
+  const bottoms = distillation({feedKmolH:100, zF:0.35, xD:1, xB:0.05});
+  assert.equal(bottoms.heavyRecoveryPct, 100);
+});
+
+test('near-pure products preserve small losses and trace recoveries', () => {
+  const almost = distillation({feedKmolH:100, zF:0.35, xD:0.999999, xB:0.000001});
+  for (const p of [almost.recoveryPct, almost.heavyRecoveryPct]) {
+    assert.ok(p < 100 && p > 99.99);
+  }
+  // The feed differs from the adjacent product by a single step at 0.5.
+  const delta = 2 ** -53;
+  const light = distillation({feedKmolH:100, zF:0.5+delta, xD:1, xB:0.5});
+  const heavy = distillation({feedKmolH:100, zF:0.5-delta, xD:0.5, xB:0});
+  for (const p of [light.recoveryPct, heavy.heavyRecoveryPct]) {
+    assert.ok(Math.abs(p / (400 * delta) - 1) < 1e-12);
+  }
+});

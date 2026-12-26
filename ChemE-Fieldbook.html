@@ -383,10 +383,16 @@ a.source{color:#e6f1ef;font-size:.92rem}
     const {feedKmolH, zF, xD, xB} = input;
     check(0 <= xB && xB < zF && zF < xD && xD <= 1,
       'Use mole fractions satisfying 0 ≤ xB < zF < xD ≤ 1.');
-    const distillateKmolH = feedKmolH * ((zF - xB) / (xD - xB));
-    const bottomsKmolH = feedKmolH * ((xD - zF) / (xD - xB));
-    const recoveryPct = 100 * (distillateKmolH / feedKmolH) * (xD / zF);
-    const heavyRecoveryPct = 100 * (bottomsKmolH / feedKmolH) * ((1 - xB) / (1 - zF));
+    const d = (zF - xB) / (xD - xB);
+    const b = (xD - zF) / (xD - xB);
+    const distillateKmolH = feedKmolH * d;
+    const bottomsKmolH = feedKmolH * b;
+    // Near complete recovery, subtract the smaller lost fraction. Near zero,
+    // evaluate the recovered fraction directly to retain trace components.
+    const lightLoss = b * (xB / zF);
+    const heavyLoss = d * ((1 - xD) / (1 - zF));
+    const recoveryPct = 100 * (lightLoss <= 0.5 ? 1 - lightLoss : (d * xD) / zF);
+    const heavyRecoveryPct = 100 * (heavyLoss <= 0.5 ? 1 - heavyLoss : (b * (1 - xB)) / (1 - zF));
     return result({distillateKmolH, bottomsKmolH, recoveryPct, heavyRecoveryPct});
   }
   return Object.freeze({exchanger, storage, pipe, distillation});

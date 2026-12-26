@@ -74,6 +74,8 @@ recoveryPct      = 100 D xD / (F zF)
 heavyRecoveryPct = 100 B (1 − xB) / [F (1 − zF)]
 ```
 
+For recoveries of 50% or more, the implementation subtracts the fraction lost in the other product from one. This gives exactly 100% light recovery when xB = 0 and exactly 100% heavy recovery when xD = 1. Below 50%, it computes the recovered amount directly to preserve small values.
+
 The two balances assume steady state with one feed, no reaction, no side draws and no accumulation. The two recoveries refer to different species and need not add to 100%. Equilibrium feasibility, stages, energy use and reflux are outside the calculation.
 
 Reference — [University of Utah, distillation design notes, material balances](https://my.che.utah.edu/~ring/Design%20I/Articles/distillation%20design.pdf#page=7).
