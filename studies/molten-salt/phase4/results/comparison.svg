@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 395" role="img">
+<title>Heat delivered at or above 278.25 degrees Celsius per metre of tank depth</title>
+<desc>The nominal schedule delivers the most at baseline but none under stress. The guarded schedule delivers 11.781 MJ per metre in the stress case.</desc>
+<rect width="930" height="395" fill="#ffffff"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#17384B">
+<text x="24" y="35" font-size="24" font-weight="700" text-anchor="start">Heat delivered at or above 278.25 °C</text>
+<text x="24" y="62" font-size="16" font-weight="400" text-anchor="start">Simulated 16-minute discharge   /   MJ per metre of tank depth</text>
+<rect x="180" y="84" width="21" height="14" fill="#067975"/>
+<text x="211" y="97" font-size="15" font-weight="650" text-anchor="start">Base oil conditions</text>
+<rect x="440" y="84" width="21" height="14" fill="#B54522"/>
+<text x="471" y="97" font-size="15" font-weight="650" text-anchor="start">Cooler inlet, higher capacity rate</text>
+<path d="M180 118v222" fill="none" stroke="#CFDCE0"/>
+<text x="180" y="364" font-size="15" font-weight="400" text-anchor="middle">0</text>
+<path d="M312 118v222" fill="none" stroke="#CFDCE0"/>
+<text x="312" y="364" font-size="15" font-weight="400" text-anchor="middle">3</text>
+<path d="M444 118v222" fill="none" stroke="#CFDCE0"/>
+<text x="444" y="364" font-size="15" font-weight="400" text-anchor="middle">6</text>
+<path d="M576 118v222" fill="none" stroke="#CFDCE0"/>
+<text x="576" y="364" font-size="15" font-weight="400" text-anchor="middle">9</text>
+<path d="M708 118v222" fill="none" stroke="#CFDCE0"/>
+<text x="708" y="364" font-size="15" font-weight="400" text-anchor="middle">12</text>
+<path d="M840 118v222" fill="none" stroke="#CFDCE0"/>
+<text x="840" y="364" font-size="15" font-weight="400" text-anchor="middle">15</text>
+<text x="25" y="156" font-size="18" font-weight="650" text-anchor="start">Taper</text>
+<rect x="180" y="128" width="407.420" height="19" fill="#067975"/>
+<text x="597.419584" y="144" font-size="16" font-weight="650" text-anchor="start">9.260</text>
+<rect x="180" y="152" width="358.196" height="19" fill="#B54522"/>
+<text x="548.1959039999999" y="168" font-size="16" font-weight="650" text-anchor="start">8.141</text>
+<text x="25" y="231" font-size="18" font-weight="650" text-anchor="start">Nominal</text>
+<rect x="180" y="203" width="592.939" height="19" fill="#067975"/>
+<text x="782.93872" y="219" font-size="16" font-weight="650" text-anchor="start">13.476</text>
+<rect x="180" y="227" width="0.000" height="19" fill="#B54522"/>
+<text x="190.0" y="243" font-size="16" font-weight="650" text-anchor="start">0.000</text>
+<text x="25" y="306" font-size="18" font-weight="650" text-anchor="start">Guarded</text>
+<rect x="180" y="278" width="528.198" height="19" fill="#067975"/>
+<text x="718.1981056" y="294" font-size="16" font-weight="650" text-anchor="start">12.005</text>
+<rect x="180" y="302" width="518.364" height="19" fill="#B54522"/>
+<text x="708.364" y="318" font-size="16" font-weight="650" text-anchor="start">11.781</text>
+</g>
+</svg>

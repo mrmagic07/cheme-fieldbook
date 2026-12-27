@@ -6,6 +6,10 @@ This study simulates natural circulation through a storage tank with an immersed
 
 ![Simulated outlet temperature ranges for all four operating periods](docs/outlets.svg)
 
+## Three-dimensional extension
+
+[Compare the 3D solver with experiments and explore discharge schedules](phase4/README.md). The extension tests a process temperature cutoff, finite tank depth, heat loss and changed oil conditions.
+
 ## Choose a comparison
 
 | Control | Salt span C1 | D1 | C2 | D2 | Heat at oil ≥277 °C, D1 | Heat at oil ≥278 °C, D1 |
