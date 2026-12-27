@@ -1,6 +1,6 @@
 # Methods and limitations
 
-[Results and commands](README.md) · [Tank code](src/tank3.cpp) · [Flow equations](src/flow.hpp) · [Projection](src/projection.hpp)
+[Results and commands](README.md) · [Tank equations](src/tank.hpp) · [Single-cycle driver](src/tank3.cpp) · [Flow equations](src/flow.hpp) · [Projection](src/projection.hpp)
 
 ## 1. Decisions and units
 

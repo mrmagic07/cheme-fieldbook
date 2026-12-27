@@ -6,6 +6,10 @@ This study simulates natural circulation through a storage tank with an immersed
 
 ![Simulated outlet temperature ranges for all four operating periods](docs/outlets.svg)
 
+## Repeated cycling and heat losses
+
+[Track the salt inventory over eight consecutive cycles](phase5/README.md). Charging harder can replace heat lost to the walls. The extra charging heat and the change in useful delivery are reported separately.
+
 ## Three-dimensional extension
 
 [Compare the 3D solver with experiments and explore discharge schedules](phase4/README.md). The extension tests a process temperature cutoff, finite tank depth, heat loss and changed oil conditions.

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat across cycles · ChemE Fieldbook</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#152f3c;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,94%);margin:auto;padding:30px 0 45px}h1,h2,p{margin:0}h1{font-size:clamp(30px,4vw,48px);line-height:1.18;letter-spacing:-.045em;margin:16px 0 7px}h2{font-size:19px;line-height:1.25;letter-spacing:-.025em}
+header p,small,footer{color:#4b6269}header p{max-width:780px}header{padding:0 0 22px}nav{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #bfcfce;padding-bottom:12px}
+.brand,nav span,.label{font-size:11px;letter-spacing:.115em;font-weight:750;text-transform:uppercase}
+.brand{color:#006c68}nav span{text-align:right;color:#586868}
+.tools,.grid,.stats,.legend,.knobs{display:grid;gap:14px}.tools{grid-template-columns:1fr 1fr .54fr 1.45fr;align-items:end;background:#163745;color:white;padding:19px;border-radius:12px}
+label{display:block;font-size:13px;font-weight:600}select,button,input{font:inherit;cursor:pointer;accent-color:#3aa99b}select{display:block;padding:9px 7px;width:100%;margin-top:6px;color:#142e3a;background:white;border:1px solid #cad4d4;border-radius:5px;min-height:41px}output{float:right;font-weight:750;color:#a5ebd9}
+.knobs{grid-template-columns:1fr auto;align-items:center;margin-top:6px;min-height:41px}input{width:100%;min-width:56px}button{background:transparent;color:#fff;padding:6px 10px;border:1px solid #9aadba;border-radius:7px}button:hover{background:#345463}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #eab968}
+.legend{grid-template-columns:1fr 1fr;font-size:13px;padding:13px 3px}.legend b{display:block;color:#006e6a}.legend div+div b{color:#a54512}.legend span{color:#3f5a65}
+.grid,.stats{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,1fr);margin-bottom:14px}
+article,section{background:#fff;border:1px solid #d6dedc;border-radius:11px;padding:19px;min-width:0}.metric{font-size:clamp(22px,2.5vw,32px);font-weight:680;color:#006e6a;letter-spacing:-.025em}.secondary{font-size:15px;font-weight:650;color:#a54512}.label{color:#43606d;font-size:11px}
+svg{width:100%;display:block;overflow:visible;font-family:inherit}.plot{margin:14px 0 5px}section p{font-size:14px;color:#485e65;margin-top:7px}.balance{margin-top:14px}.table{overflow:auto}table{width:100%;text-align:right;font-size:14px;border-collapse:collapse}td,th{padding:11px 4px;white-space:nowrap;border-bottom:1px solid #dde5e5}th{font-size:12px;color:#47616a}td:first-child,th:first-child{text-align:left}tbody tr:first-child td:first-child{color:#006e6a;font-weight:680}tbody tr:last-child td:first-child{color:#a54512;font-weight:680}footer{margin-top:18px;font-size:13px}footer p{margin-top:8px}a{color:#006c68}#insight{background:#e4f2ed;padding:14px 19px;border-left:4px solid #158278;margin-top:14px;font-size:15px}small{font-size:13px}
+@media(max-width:810px){.tools{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.stats{gap:6px}article{padding:10px}.label{letter-spacing:.04em}.tools{padding:13px;gap:9px}}
+@media(max-width:520px){main{width:94%;padding-top:16px}nav span,.brand{font-size:10px;letter-spacing:.04em}.tools{grid-template-columns:1fr 1fr}.tools label{min-width:0}section{padding:14px}.stats{grid-template-columns:1fr}.stats article{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;gap:6px}.metric,.secondary{font-size:17px;text-align:right}.legend{font-size:12px}.label{font-size:10px}label{font-size:12px}.knobs{gap:4px}button{padding:5px}.legend b{min-height:20px}}
+</style>
+<main>
+<header><nav><div class="brand">ChemE Fieldbook &nbsp;/&nbsp; Study 05</div><span>Molten salt &nbsp;·&nbsp; Simulation</span></nav>
+<h1>Where does the heat come from?</h1>
+<p>Compare repeated charge and discharge cycles. Check whether today’s oil delivery uses heat left in the tank from an earlier cycle.</p></header>
+<div class="tools">
+<label>Case A · solid<select id="caseA"></select></label>
+<label>Case B · dashed<select id="caseB"></select></label>
+<label>Cycle<select id="cycle"></select></label>
+<div><label for="threshold">Oil cutoff <output for="threshold" id="temperature"></output></label><div class="knobs"><input id="threshold" type="range" min="27500" max="28100" step="1" value="27825"><button id="reset" type="button">Reset</button></div></div>
+</div>
+<div class="legend" id="legend"></div>
+<div class="stats" id="stats" aria-live="polite"></div>
+<div class="grid">
+<section><h2>Mean salt temperature</h2><p>Each cycle includes 16 minutes of charging and 16 minutes of discharge.</p><div class="plot" id="salt"></div><small id="cycleNote"></small></section>
+<section><h2>Oil during discharge</h2><p>The dotted line marks the process cutoff. Each step lasts 5 s.</p><div class="plot" id="oil"></div><small id="qualifiedNote"></small></section>
+</div>
+<div id="insight"></div>
+<section class="balance"><h2 id="ledger"></h2><p>All heat values in MJ per metre of depth. Stored heat change equals heat in minus heat out minus wall loss.</p>
+<div class="table"><table><thead><tr><th>Case</th><th>Heat in</th><th>Heat out</th><th>Wall loss</th><th>Stored change</th><th>Qualified</th><th>Time ≥ cutoff</th></tr></thead><tbody id="body"></tbody></table></div>
+<p id="total"></p></section>
+<footer><p><b>Reading the evidence.</b> The cutoff changes which five-second bins count, while the simulated flow stays fixed. Each accepted bin contributes its full oil enthalpy gain. The vertical scale adapts to each pair. The adjusted charge adds heat to compensate for previous losses. Wall loss uses the same illustrative coefficient in both legs. UA is exchanger conductance per metre of depth. Disturbed oil enters 0.2 °C cooler with a 3% higher heat-capacity rate. All runs begin at 290 °C. Multiply heat values by 0.24 for the modeled slab.</p>
+<p>These simulations use a coarse 3D model with illustrative wall losses and no idle time. The salt temperatures carry over between cycles. The velocities reset at reversals. The tank lacks matched experimental data. This is a research exercise. <a href="https://github.com/mrmagic07/cheme-fieldbook/tree/9849e77e5fb992b069c9e769ed4e5ce60369818f/studies/molten-salt/phase4">Phase 4 model</a></p></footer>
+</main>
+<script>
+'use strict';
+const db=__DATA__;
+const get=id=>document.getElementById(id), colors=['#006e6a','#b34d13'], N=db.reference.series.length;
+const fix=(v,d=3)=>(Math.abs(v)<.5*10**(-d)?0:v).toFixed(d), signed=v=>(v>=.0005?'+':'')+fix(v);
+function compareDelta(v,topic){
+ if(Math.abs(v)<.0005)return 'A and B have the same '+topic+' to three decimals.';
+ return 'A has '+fix(Math.abs(v))+' MJ/m '+(v<0?'less ':'more ')+topic+' than B.';
+}
+for(const id of ['caseA','caseB']) for(const [k,r] of Object.entries(db)) get(id).add(new Option(r.label,k));
+for(let i=1;i<=N;i++)get('cycle').add(new Option(i+' of '+N,i));
+function plot(id,series,marker,cycle){
+ const xs=50,xe=482,yt=22,yb=191,w=xe-xs,h=yb-yt, oil=id==='oil';
+ const values=series.flat().concat(marker);
+ let lo=Math.floor(Math.min(...values)-.15),hi=Math.ceil(Math.max(...values)+.15);
+ let step=Math.max(1,Math.ceil((hi-lo)/5)); hi=lo+step*Math.ceil((hi-lo)/step);
+ const x=t=>xs+t*w,y=t=>yb-h*(t-lo)/(hi-lo);
+ let s='<svg role="img" viewBox="0 0 500 233" aria-label="'+(oil?'Discharge oil temperature in degrees Celsius versus minutes':'Mean salt temperature in degrees Celsius over cycles')+'">';
+ const line=(x1,y1,x2,y2,c,d='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+d+'"/>';
+ const label=(a,b,t,align='middle')=>'<text x="'+a+'" y="'+b+'" font-size="13" fill="#465e6a" text-anchor="'+align+'">'+t+'</text>';
+ if(!oil)s+='<rect x="'+x((cycle-1)/N)+'" y="'+yt+'" width="'+w/N+'" height="'+h+'" fill="#e0f1eb"/>';
+ s+=label(39,12,'°C','end');
+ for(let v=lo;v<=hi;v+=step)s+=line(xs,y(v),xe,y(v),'#dce5e6')+label(40,y(v)+4,v,'end');
+ if(oil){for(let i=0;i<=16;i+=4)s+=label(x(i/16),yb+19,i);}
+ else{for(let i=1;i<=N;i++)s+=label(x((i-.5)/N),yb+19,i);}
+ s+=label(x(.5),229,oil?'Discharge time (min)':'Cycle')+line(xs,y(marker),xe,y(marker),'#51425c','3 3');
+ series.forEach((a,k)=>{
+  let path='';
+  for(let i=0;i<a.length;i++){
+   let xx=x(i/(oil?a.length:a.length-1)).toFixed(2),yy=y(a[i]).toFixed(2);
+   if(oil)path+=(i?'V'+yy:'M'+xx+','+yy)+'H'+x((i+1)/a.length).toFixed(2);
+   else path+=(i?'L':'M')+xx+','+yy;
+  }
+  s+='<path stroke-width="'+(k?2.4:2.8)+'" fill="none" stroke="'+colors[k]+'" stroke-dasharray="'+(k?'7 4':'none')+'" d="'+path+'"/>';
+ });
+ get(id).innerHTML=s+'</svg>';
+}
+function credit(r,t){
+ let heat=0,sec=0;
+ for(let i=0;i<r.oil.length;i++)if(r.oil[i]+1e-9>=t){heat+=r.power[i]*.000005;sec+=5}
+ return {heat,sec};
+}
+function describe(r,i){
+ const c=r.case;
+ return '<div><b>'+(i?'B · ':'A · ')+r.label+'</b><span>'+ (c.policy==='taper'?'Taper':'Guarded')+' · '+(c.stress?'disturbed':'baseline')+' oil · '+c.wall+'× wall loss · UA '+c.ua+' W/(K m) · '+c.layers+' layers</span></div>';
+}
+function render(){
+ const j=Number(get('cycle').value),t=Number(get('threshold').value)/100;
+ get('temperature').value=t.toFixed(2)+' °C';
+ const pair=['caseA','caseB'].map(id=>db[get(id).value]), rows=pair.map(r=>r.series[j-1]), scores=rows.map(r=>credit(r,t));
+ get('legend').innerHTML=pair.map(describe).join('');
+ const metric=(title,data)=>'<article><div class="label">'+title+'</div><div class="metric"><small>A &nbsp;</small>'+fix(data[0])+'</div><div class="secondary"><small>B &nbsp;</small>'+fix(data[1])+'</div></article>';
+ get('stats').innerHTML=metric('Qualified MJ/m',scores.map(r=>r.heat))+metric('End salt °C',rows.map(r=>r.end))+metric('Heat in MJ/m',rows.map(r=>r.qin));
+ plot('salt',pair.map(r=>[290,...r.series.flatMap(v=>v.temp)]),290,j);
+ plot('oil',rows.map(r=>r.oil),t,j);
+ get('cycleNote').textContent='Cycle '+j+' is highlighted. The dotted line marks the 290 °C starting mean.';
+ get('qualifiedNote').textContent='At '+t.toFixed(2)+' °C, A qualifies for '+scores[0].sec+' s and B for '+scores[1].sec+' s of 960 s. Overlapping curves show equal temperatures.';
+ get('ledger').textContent='Cycle '+j+' heat balance';
+ get('body').innerHTML=rows.map((r,i)=>'<tr><td>'+(i?'B':'A')+' · '+pair[i].label+'</td><td>'+fix(r.qin)+'</td><td>'+fix(r.qout)+'</td><td>'+fix(r.wall)+'</td><td>'+signed(r.change)+'</td><td>'+fix(scores[i].heat)+'</td><td>'+scores[i].sec+' s</td></tr>').join('');
+ const sum=(r,f)=>r.series.slice(0,j).reduce((x,y)=>x+f(y),0);
+ const q=pair.map(r=>sum(r,v=>credit(v,t).heat)),input=pair.map(r=>sum(r,v=>v.qin)),delta=pair.map(r=>sum(r,v=>v.change));
+ get('insight').textContent='Totals through cycle '+j+'. '+compareDelta(input[0]-input[1],'charging heat')+' '+compareDelta(q[0]-q[1],'qualifying heat')+' Stored heat changes by '+signed(delta[0])+' MJ/m in A and '+signed(delta[1])+' MJ/m in B.';
+ get('total').textContent='Cumulative qualifying heat through cycle '+j+' is '+fix(q[0])+' MJ/m in A and '+fix(q[1])+' MJ/m in B. Displayed values are rounded.';
+}
+function reset(){get('caseA').value='recharge';get('caseB').value='reference';get('threshold').value=27825;get('cycle').value=N;render()}
+for(const el of document.querySelectorAll('select,input'))el.addEventListener('input',render);
+get('reset').addEventListener('click',reset);reset();
+</script></html>
