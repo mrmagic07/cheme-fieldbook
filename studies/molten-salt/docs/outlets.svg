@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" role="img">
+<title>Outlet temperature spans during minutes 4 to 12 in the base cases</title>
+<desc>First charge feedback reduces salt variation and increases oil variation. On the second discharge the taper has the smallest salt span. The oil outlet is constant at fixed duty.</desc>
+<rect width="1000" height="410" fill="white"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#17384B">
+<rect x="314" y="18" width="16" height="16" fill="#597386"/>
+<text x="338" y="32" font-size="16" font-weight="600" text-anchor="start">Constant</text>
+<rect x="458" y="18" width="16" height="16" fill="#087775"/>
+<text x="482" y="32" font-size="16" font-weight="600" text-anchor="start">Taper</text>
+<rect x="602" y="18" width="16" height="16" fill="#B8411E"/>
+<text x="626" y="32" font-size="16" font-weight="600" text-anchor="start">Feedback</text>
+<text x="50" y="73" font-size="21" font-weight="700" text-anchor="start">Salt outlet span (K)</text>
+<text x="40" y="332" font-size="15" font-weight="400" text-anchor="end">0</text>
+<path d="M50 327h430" stroke="#CCD9DF"/>
+<text x="40" y="257" font-size="15" font-weight="400" text-anchor="end">1</text>
+<path d="M50 252h430" stroke="#CCD9DF"/>
+<text x="40" y="182" font-size="15" font-weight="400" text-anchor="end">2</text>
+<path d="M50 177h430" stroke="#CCD9DF"/>
+<text x="40" y="107" font-size="15" font-weight="400" text-anchor="end">3</text>
+<path d="M50 102h430" stroke="#CCD9DF"/>
+<text x="103" y="352" font-size="15" font-weight="600" text-anchor="middle">Charge 1</text>
+<rect x="68" y="179.92" width="20" height="147.08" fill="#597386"/>
+<rect x="93" y="259.97" width="20" height="67.03" fill="#087775"/>
+<rect x="118" y="272.02" width="20" height="54.98" fill="#B8411E"/>
+<text x="211" y="352" font-size="15" font-weight="600" text-anchor="middle">Disch. 1</text>
+<rect x="176" y="123.32" width="20" height="203.68" fill="#597386"/>
+<rect x="201" y="184.99" width="20" height="142.01" fill="#087775"/>
+<rect x="226" y="185.61" width="20" height="141.39" fill="#B8411E"/>
+<text x="319" y="352" font-size="15" font-weight="600" text-anchor="middle">Charge 2</text>
+<rect x="284" y="152.66" width="20" height="174.34" fill="#597386"/>
+<rect x="309" y="231.19" width="20" height="95.81" fill="#087775"/>
+<rect x="334" y="231.14" width="20" height="95.86" fill="#B8411E"/>
+<text x="427" y="352" font-size="15" font-weight="600" text-anchor="middle">Disch. 2</text>
+<rect x="392" y="114.94" width="20" height="212.06" fill="#597386"/>
+<rect x="417" y="205.28" width="20" height="121.72" fill="#087775"/>
+<rect x="442" y="195.39" width="20" height="131.61" fill="#B8411E"/>
+<text x="545" y="73" font-size="21" font-weight="700" text-anchor="start">Oil outlet span (K)</text>
+<text x="535" y="332" font-size="15" font-weight="400" text-anchor="end">0</text>
+<path d="M545 327h430" stroke="#CCD9DF"/>
+<text x="535" y="257" font-size="15" font-weight="400" text-anchor="end">2</text>
+<path d="M545 252h430" stroke="#CCD9DF"/>
+<text x="535" y="182" font-size="15" font-weight="400" text-anchor="end">4</text>
+<path d="M545 177h430" stroke="#CCD9DF"/>
+<text x="535" y="107" font-size="15" font-weight="400" text-anchor="end">6</text>
+<path d="M545 102h430" stroke="#CCD9DF"/>
+<text x="598" y="352" font-size="15" font-weight="600" text-anchor="middle">Charge 1</text>
+<text x="573" y="321" font-size="14" font-weight="600" text-anchor="middle">0</text>
+<rect x="588" y="162.91" width="20" height="164.09" fill="#087775"/>
+<rect x="613" y="137.26" width="20" height="189.74" fill="#B8411E"/>
+<text x="706" y="352" font-size="15" font-weight="600" text-anchor="middle">Disch. 1</text>
+<text x="681" y="321" font-size="14" font-weight="600" text-anchor="middle">0</text>
+<rect x="696" y="162.91" width="20" height="164.09" fill="#087775"/>
+<rect x="721" y="162.66" width="20" height="164.34" fill="#B8411E"/>
+<text x="814" y="352" font-size="15" font-weight="600" text-anchor="middle">Charge 2</text>
+<text x="789" y="321" font-size="14" font-weight="600" text-anchor="middle">0</text>
+<rect x="804" y="162.91" width="20" height="164.09" fill="#087775"/>
+<rect x="829" y="158.00" width="20" height="169.00" fill="#B8411E"/>
+<text x="922" y="352" font-size="15" font-weight="600" text-anchor="middle">Disch. 2</text>
+<text x="897" y="321" font-size="14" font-weight="600" text-anchor="middle">0</text>
+<rect x="912" y="162.91" width="20" height="164.09" fill="#087775"/>
+<rect x="937" y="162.23" width="20" height="164.77" fill="#B8411E"/>
+<text x="500" y="391" font-size="15" font-weight="400" text-anchor="middle">Simulated base cases  •  Maximum minus minimum of 5 s values, minutes 4–12 of each 16 min leg</text>
+</g>
+</svg>

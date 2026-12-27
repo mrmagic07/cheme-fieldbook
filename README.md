@@ -39,6 +39,8 @@ Use **Reset example** to restore the current calculator. Inputs persist when swi
 
 These are independent teaching examples. The [heat recovery study](docs/heat-recovery.md) shows how to connect two models using matching temperatures. Read the [model reference](docs/models.md) before using your own data. The examples use illustrative properties and do not constitute equipment specifications.
 
+[Explore the molten-salt storage study](studies/molten-salt/README.md) to compare constant power, a linear taper and feedback over two cycles. The study includes simulation results, a C++17 solver and Python checks.
+
 ## Run a study with Node.js
 
 Use Node.js 22 or 24 from the project directory. There are no external dependencies.
