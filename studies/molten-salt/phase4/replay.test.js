@@ -11,6 +11,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from concurrent.futures import ThreadPoolExecutor
 import sys
+import subprocess
+print(subprocess.check_output(['g++','--version'], text=True).splitlines()[0])
 from check_air import compile_cpp
 from optimize import ROOT, choose, frontier, search, STRESS_POWER, write_csv
 from run3d import SETUPS, plan_file, run

@@ -16,7 +16,7 @@ CASES += [(18,100000,.0325),(32,100000,.09)]
 
 def compile_cpp(folder, name):
     exe = Path(folder)/(name + ('.exe' if os.name == 'nt' else ''))
-    subprocess.run([os.environ.get('CXX','g++'), '-O3','-std=c++17','-Wall','-Wextra',
+    subprocess.run([os.environ.get('CXX','g++'), '-O3','-ffp-contract=off','-std=c++17','-Wall','-Wextra',
                     '-Wpedantic',str(ROOT/'src'/(name+'.cpp')),'-o',str(exe)],check=True)
     return exe
 
