@@ -1,0 +1,13 @@
+case,modes,policy,level,step_s,seconds,UA_W_K_m,gain_W_K_m,stepped
+constant,CDCD,constant,40,0.05,960,2500,0,1
+taper,CDCD,taper,40,0.05,960,2500,0,1
+feedback,CDCD,feedback,40,0.05,960,2500,1200,1
+straight_taper,CD,taper,40,0.05,960,2500,0,0
+straight_feedback,CD,feedback,40,0.05,960,2500,1200,0
+limited_taper,CD,taper,40,0.05,960,900,0,1
+limited_feedback,CD,feedback,40,0.05,960,900,1200,1
+fresh_d,D,feedback,40,0.05,960,2500,1200,1
+low_gain,CDCD,feedback,40,0.05,960,2500,600,1
+high_gain,CDCD,feedback,40,0.05,960,2500,2400,1
+refined_taper,CD,taper,60,0.025,960,2500,0,1
+refined_feedback,CD,feedback,60,0.025,960,2500,1200,1

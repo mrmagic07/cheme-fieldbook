@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img">
+<title>Effect of adjusting charge on the salt inventory and process heat</title>
+<desc>End-of-cycle salt temperature and heat qualifying at 278.25 °C under disturbed oil conditions.</desc>
+<rect width="960" height="380" rx="12" fill="#f5f8f7"/>
+<g font-family="system-ui,Arial,sans-serif" fill="#173345">
+<text x="32" y="36" font-size="19" font-weight="700" text-anchor="start">Mean salt at cycle end (°C)</text>
+<path d="M62 264.00h375" stroke="#d2dddb"/>
+<text x="52" y="269.0" font-size="14" font-weight="400" text-anchor="end">285</text>
+<path d="M62 231.67h375" stroke="#d2dddb"/>
+<text x="52" y="236.66666666666666" font-size="14" font-weight="400" text-anchor="end">286</text>
+<path d="M62 199.33h375" stroke="#d2dddb"/>
+<text x="52" y="204.33333333333331" font-size="14" font-weight="400" text-anchor="end">287</text>
+<path d="M62 167.00h375" stroke="#d2dddb"/>
+<text x="52" y="172.0" font-size="14" font-weight="400" text-anchor="end">288</text>
+<path d="M62 134.67h375" stroke="#d2dddb"/>
+<text x="52" y="139.66666666666666" font-size="14" font-weight="400" text-anchor="end">289</text>
+<path d="M62 102.33h375" stroke="#d2dddb"/>
+<text x="52" y="107.33333333333334" font-size="14" font-weight="400" text-anchor="end">290</text>
+<path d="M62 70.00h375" stroke="#d2dddb"/>
+<text x="52" y="75.0" font-size="14" font-weight="400" text-anchor="end">291</text>
+<text x="62.0" y="286" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<text x="115.57142857142857" y="286" font-size="14" font-weight="400" text-anchor="middle">2</text>
+<text x="169.14285714285714" y="286" font-size="14" font-weight="400" text-anchor="middle">3</text>
+<text x="222.71428571428572" y="286" font-size="14" font-weight="400" text-anchor="middle">4</text>
+<text x="276.2857142857143" y="286" font-size="14" font-weight="400" text-anchor="middle">5</text>
+<text x="329.85714285714283" y="286" font-size="14" font-weight="400" text-anchor="middle">6</text>
+<text x="383.42857142857144" y="286" font-size="14" font-weight="400" text-anchor="middle">7</text>
+<text x="437.0" y="286" font-size="14" font-weight="400" text-anchor="middle">8</text>
+<text x="249" y="308" font-size="14" font-weight="600" text-anchor="middle">Cycle</text>
+<polyline points="62.00,115.39 115.57,104.12 169.14,101.23 222.71,102.02 276.29,102.36 329.86,102.36 383.43,102.34 437.00,102.33" fill="none" stroke="#007369" stroke-width="3.5" stroke-dasharray="none"/>
+<circle cx="62.00" cy="115.39" r="5" fill="#007369"/>
+<circle cx="115.57" cy="104.12" r="5" fill="#007369"/>
+<circle cx="169.14" cy="101.23" r="5" fill="#007369"/>
+<circle cx="222.71" cy="102.02" r="5" fill="#007369"/>
+<circle cx="276.29" cy="102.36" r="5" fill="#007369"/>
+<circle cx="329.86" cy="102.36" r="5" fill="#007369"/>
+<circle cx="383.43" cy="102.34" r="5" fill="#007369"/>
+<circle cx="437.00" cy="102.33" r="5" fill="#007369"/>
+<polyline points="62.00,115.39 115.57,128.35 169.14,141.28 222.71,154.20 276.29,167.10 329.86,179.98 383.43,192.84 437.00,205.65" fill="none" stroke="#b44822" stroke-width="3.5" stroke-dasharray="10 6"/>
+<circle cx="62.00" cy="115.39" r="4" fill="#b44822"/>
+<circle cx="115.57" cy="128.35" r="4" fill="#b44822"/>
+<circle cx="169.14" cy="141.28" r="4" fill="#b44822"/>
+<circle cx="222.71" cy="154.20" r="4" fill="#b44822"/>
+<circle cx="276.29" cy="167.10" r="4" fill="#b44822"/>
+<circle cx="329.86" cy="179.98" r="4" fill="#b44822"/>
+<circle cx="383.43" cy="192.84" r="4" fill="#b44822"/>
+<circle cx="437.00" cy="205.65" r="4" fill="#b44822"/>
+<polyline points="62.00,121.87 115.57,141.28 169.14,160.65 222.71,179.98 276.29,199.26 329.86,218.36 383.43,236.41 437.00,253.04" fill="none" stroke="#674e92" stroke-width="3.5" stroke-dasharray="2 5"/>
+<circle cx="62.00" cy="121.87" r="3" fill="#674e92"/>
+<circle cx="115.57" cy="141.28" r="3" fill="#674e92"/>
+<circle cx="169.14" cy="160.65" r="3" fill="#674e92"/>
+<circle cx="222.71" cy="179.98" r="3" fill="#674e92"/>
+<circle cx="276.29" cy="199.26" r="3" fill="#674e92"/>
+<circle cx="329.86" cy="218.36" r="3" fill="#674e92"/>
+<circle cx="383.43" cy="236.41" r="3" fill="#674e92"/>
+<circle cx="437.00" cy="253.04" r="3" fill="#674e92"/>
+<text x="500" y="36" font-size="19" font-weight="700" text-anchor="start">Qualifying heat (MJ/m)</text>
+<path d="M530 264.00h375" stroke="#d2dddb"/>
+<text x="520" y="269.0" font-size="14" font-weight="400" text-anchor="end">4</text>
+<path d="M530 215.50h375" stroke="#d2dddb"/>
+<text x="520" y="220.5" font-size="14" font-weight="400" text-anchor="end">6</text>
+<path d="M530 167.00h375" stroke="#d2dddb"/>
+<text x="520" y="172.0" font-size="14" font-weight="400" text-anchor="end">8</text>
+<path d="M530 118.50h375" stroke="#d2dddb"/>
+<text x="520" y="123.5" font-size="14" font-weight="400" text-anchor="end">10</text>
+<path d="M530 70.00h375" stroke="#d2dddb"/>
+<text x="520" y="75.0" font-size="14" font-weight="400" text-anchor="end">12</text>
+<text x="530.0" y="286" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<text x="583.5714285714286" y="286" font-size="14" font-weight="400" text-anchor="middle">2</text>
+<text x="637.1428571428571" y="286" font-size="14" font-weight="400" text-anchor="middle">3</text>
+<text x="690.7142857142858" y="286" font-size="14" font-weight="400" text-anchor="middle">4</text>
+<text x="744.2857142857142" y="286" font-size="14" font-weight="400" text-anchor="middle">5</text>
+<text x="797.8571428571429" y="286" font-size="14" font-weight="400" text-anchor="middle">6</text>
+<text x="851.4285714285714" y="286" font-size="14" font-weight="400" text-anchor="middle">7</text>
+<text x="905.0" y="286" font-size="14" font-weight="400" text-anchor="middle">8</text>
+<text x="717" y="308" font-size="14" font-weight="600" text-anchor="middle">Cycle</text>
+<polyline points="530.00,75.31 583.57,75.31 637.14,75.31 690.71,75.31 744.29,75.31 797.86,75.31 851.43,75.31 905.00,75.31" fill="none" stroke="#007369" stroke-width="3.5" stroke-dasharray="none"/>
+<circle cx="530.00" cy="75.31" r="5" fill="#007369"/>
+<circle cx="583.57" cy="75.31" r="5" fill="#007369"/>
+<circle cx="637.14" cy="75.31" r="5" fill="#007369"/>
+<circle cx="690.71" cy="75.31" r="5" fill="#007369"/>
+<circle cx="744.29" cy="75.31" r="5" fill="#007369"/>
+<circle cx="797.86" cy="75.31" r="5" fill="#007369"/>
+<circle cx="851.43" cy="75.31" r="5" fill="#007369"/>
+<circle cx="905.00" cy="75.31" r="5" fill="#007369"/>
+<polyline points="530.00,75.31 583.57,75.31 637.14,75.31 690.71,75.31 744.29,75.31 797.86,75.31 851.43,75.31 905.00,83.73" fill="none" stroke="#b44822" stroke-width="3.5" stroke-dasharray="10 6"/>
+<circle cx="530.00" cy="75.31" r="4" fill="#b44822"/>
+<circle cx="583.57" cy="75.31" r="4" fill="#b44822"/>
+<circle cx="637.14" cy="75.31" r="4" fill="#b44822"/>
+<circle cx="690.71" cy="75.31" r="4" fill="#b44822"/>
+<circle cx="744.29" cy="75.31" r="4" fill="#b44822"/>
+<circle cx="797.86" cy="75.31" r="4" fill="#b44822"/>
+<circle cx="851.43" cy="75.31" r="4" fill="#b44822"/>
+<circle cx="905.00" cy="83.73" r="4" fill="#b44822"/>
+<polyline points="530.00,75.31 583.57,75.31 637.14,75.31 690.71,75.31 744.29,75.31 797.86,103.33 851.43,170.56 905.00,218.18" fill="none" stroke="#674e92" stroke-width="3.5" stroke-dasharray="2 5"/>
+<circle cx="530.00" cy="75.31" r="3" fill="#674e92"/>
+<circle cx="583.57" cy="75.31" r="3" fill="#674e92"/>
+<circle cx="637.14" cy="75.31" r="3" fill="#674e92"/>
+<circle cx="690.71" cy="75.31" r="3" fill="#674e92"/>
+<circle cx="744.29" cy="75.31" r="3" fill="#674e92"/>
+<circle cx="797.86" cy="103.33" r="3" fill="#674e92"/>
+<circle cx="851.43" cy="170.56" r="3" fill="#674e92"/>
+<circle cx="905.00" cy="218.18" r="3" fill="#674e92"/>
+<path d="M65 346h27" stroke="#007369" stroke-width="4"/>
+<text x="100" y="351" font-size="15" font-weight="600" text-anchor="start">Adjusted charge</text>
+<path d="M344 346h27" stroke="#b44822" stroke-width="4"/>
+<text x="379" y="351" font-size="15" font-weight="600" text-anchor="start">Fixed charge</text>
+<path d="M588 346h27" stroke="#674e92" stroke-width="4"/>
+<text x="623" y="351" font-size="15" font-weight="600" text-anchor="start">Fixed charge, 1.5× wall loss</text>
+</g></svg>
